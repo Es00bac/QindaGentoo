@@ -2,6 +2,7 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
   <use>
+    <flag name="browser">Embed Qt WebEngine for local app previews and documentation</flag>
     <flag name="local-backend">Install <pkg>dev-util/opencode2-bin</pkg> for local coding sessions</flag>
   </use>
 </pkgmetadata>
