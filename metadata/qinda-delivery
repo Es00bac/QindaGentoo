@@ -213,3 +213,7 @@
 # r1 eff1687: Devices page (known devices, per-kind behaviour checks), no false
 # port-scan alerts for SSDP/Tailscale, reviewed safe defaults for discovery replies.
 =gui-apps/qindafirewall-0.1.0_p20261031-r1
+
+# QindaBorders 8cade61: keyboard and mouse sharing between qinda and qinda-top
+# (InputCapture portal + uinput over Tailscale); live-tested both ways.
+=gui-apps/qindaborders-0.1.0_p20261103

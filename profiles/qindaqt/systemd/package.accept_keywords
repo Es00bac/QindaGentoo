@@ -56,6 +56,8 @@ dev-python/hidapi ~amd64
 gui-apps/qindallamawatch ~amd64
 # QindaFirewall: plain-English firewall and break-in monitor.
 gui-apps/qindafirewall ~amd64
+# QindaBorders: share one keyboard and mouse between QindaQt machines.
+gui-apps/qindaborders ~amd64
 app-portage/qindaportage ~amd64
 # Idle screensavers started by qindaqt-desktop-controls.
 x11-misc/qinda-patrol ~amd64

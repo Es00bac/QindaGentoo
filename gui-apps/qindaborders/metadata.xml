@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>qindaqt@example.invalid</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription>
+		Shares one keyboard and mouse between two QindaQt machines, like Mouse
+		Without Borders. Pushing the pointer past the screen edge facing the
+		other machine moves control there (desktop InputCapture portal + libei),
+		and the other machine replays the input through uinput. The two
+		machines talk over Tailscale after a shared-secret handshake. The QindaQt
+		top bar's Borders applet controls it over D-Bus (org.qindaqt.Borders1).
+	</longdescription>
+</pkgmetadata>
