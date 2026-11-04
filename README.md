@@ -18,6 +18,8 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `app-misc/chatgpt-desktop` | OpenAI official Linux desktop RPM, packaged through Portage |
 | `dev-util/claude-code` | Anthropic Claude Code official native release, packaged through Portage |
 | `dev-util/opencode-bin` | OpenCode official Linux release, packaged through Portage |
+| `dev-util/qindacode` | `QindaCode` (native QindaTK coding workspace; local backend enabled by default) |
+| `dev-util/opencode2-bin` | Co-installable OpenCode 2 runtime, exposed as `opencode2` with self-updates disabled |
 | `dev-util/ghidra-bin` | NSA Ghidra official release build (`/opt/ghidra`), the native backend for REA analysis |
 | `dev-util/electron-bin` | Electron official Linux release archive, one slot per major (`/opt/electron-bin-44`, `electron-44` launcher, setuid `chrome-sandbox`); optional runtime for Electron desktop apps |
 | `media-gfx/qindastudio` | `QindaStudio` |
