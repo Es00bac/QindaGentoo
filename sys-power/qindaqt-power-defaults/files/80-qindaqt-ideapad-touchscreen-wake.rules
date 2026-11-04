@@ -1,0 +1,4 @@
+# Lenovo IdeaPad Slim 3 15ABR8 (82XM): GTCH7503 GPIO wake fires on s2idle entry.
+# Upstream report: https://lkml.iu.edu/2609.2/11701.html
+# Disable touchscreen wake only. Touch input, lid and power-button wake remain.
+ACTION=="add|change", SUBSYSTEM=="i2c", KERNEL=="i2c-GTCH7503:00", TEST=="power/wakeup", PROGRAM="/usr/bin/cat /sys/class/dmi/id/product_name", RESULT=="82XM", ATTR{power/wakeup}="disabled"
