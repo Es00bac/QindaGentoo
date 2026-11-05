@@ -1150,3 +1150,10 @@ installs the preset license and notice. Earlier recipes/archives remain intact.
 Install this focused delivery with
 `qinda-sync packages '=gui-apps/qindaoffice-0.1.0_p20261105'`.
 The recipe inherits configured build limits and does not restart live apps.
+
+Installed and verified on qinda on 2026-11-05: Portage completed the one-package
+upgrade with its inherited `-j24 -l24` settings. The installed VDB recipe pins
+the source above, all 95 package files pass `qcheck`, and the actual installed
+Calc executable passes isolated offscreen default-access, read-only and
+editing/recalculation/Undo process checks. The bundled license files are
+owned by the package. No live application window was launched or restarted.
