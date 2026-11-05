@@ -1130,3 +1130,23 @@ separate engine acceptance probe still demonstrates cropped live rows after
 width shrink and physical newlines in wrapped copies. Full parity and native
 screen-reader qualification remain open; see `docs/terminal-parity.md` in the
 source repository. Historical recipes remain unchanged.
+
+## Office 2026-11-05 current-lane delivery
+
+`gui-apps/qindaoffice-0.1.0_p20261105` pins QindaOffice
+`a22a182630a4e05b545dd89ec0d36c2e23f321d8`. It completes the already-started
+Calc drawing, modern-chart data/compatibility-image, slicer/timeline, and
+Page Layout/Options/proofing/template components. Broader Excel feature
+backlogs remain explicitly open in the source parity plan. No new lane was
+started for this delivery.
+
+The integrated development build and all 36 selected suites passed, including
+ECMA/ChartEx/Microsoft selector schemas, headless UI, printing, clipboard and
+menu export; wide/narrow and PDF/image captures were inspected. The immutable
+archive vendors QXlsx and the DrawingML presets. The new recipe declares
+GPL-3+, MIT and Apache-2.0 and installs the bundled QXlsx license; the source
+installs the preset license and notice. Earlier recipes/archives remain intact.
+
+Install this focused delivery with
+`qinda-sync packages '=gui-apps/qindaoffice-0.1.0_p20261105'`.
+The recipe inherits configured build limits and does not restart live apps.
