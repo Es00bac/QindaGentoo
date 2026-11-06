@@ -33,7 +33,17 @@
 # removable-media lines now name what both hosts already run, so a plain run
 # no longer downgrades them. sys-power/qindaqt-power-defaults is per machine
 # (the laptop), not part of this shared list.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r32
+# 2026-11-05 login and stability round: desktop r49 is one build of hub main
+# 0831fd09c (main joined with the installed r47 delivery line, plus the dock,
+# controller, dictation-shortcut, approval and self-recovery fixes; ADR-0442,
+# 0428, 0446, 0445). Gabbee r9 re-creates its shortcut Session; QindaBorders
+# p20261105 no longer exposes a joystick node. Both hosts adopt at next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r49
+=app-accessibility/gabbee-0.1.0_p20261002-r9
+=gui-apps/qindaborders-0.1.0_p20261105
+=gui-apps/qindalink-0.1.0_pre20261102
+=app-accessibility/qindahear-0.1.0-r1
+=media-gfx/qindaanime-studio-0.1.0_p20261105
 =virtual/notification-daemon-0-r1
 =x11-misc/qindaqt-xdg-menu-1.0.0
 =gui-wm/qindaqt-kwin-6.6.6_p1-r7
