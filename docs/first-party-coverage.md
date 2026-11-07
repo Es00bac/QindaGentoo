@@ -22,6 +22,7 @@ Publishing a repository does not change those contracts.
 | `QindaStudio` | `media-gfx/qindastudio` | Graphics application; this is its current category, not the old `gui-wm` README name. |
 | `QindaQt_Apps` | `gui-apps/qqterm`, `www-client/qindafox-bin` | Terminal and nested `QindaFox` browser project; the browser keeps its accepted binary archive. |
 | `QindaMPV` | `media-video/qqmpv` | Media player. |
+| `QindaSnes9x` (qinda hub) | `games-emulation/qindasnes9x` | Optional SNES emulator: the unchanged upstream Snes9x release plus this frontend's exact archive (fetch-restricted). The Snes9x core is non-commercial; the recipe is `bindist` restricted. |
 | `QindaThemes` | `x11-themes/qinda-seven`, `x11-themes/qinda-icons` | Appearance data; user selection remains separate. |
 | `QindaIconArt` | `x11-themes/qinda-breeze-painted`, `x11-themes/qinda-breeze-handdrawn` | Independent artwork families and provenance; original archives remain immutable. |
 | `gabbee` | `app-accessibility/gabbee` | Dictation service with existing dependency/activation policy. |

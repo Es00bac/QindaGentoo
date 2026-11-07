@@ -9,3 +9,6 @@ media-gfx/animator all-rights-reserved
 
 # Optional Fresh Start desktop client; explicit installation only.
 gui-apps/fscc-native all-rights-reserved
+
+# Optional SNES emulator; the Snes9x core is free for non-commercial use only.
+games-emulation/qindasnes9x Snes9x

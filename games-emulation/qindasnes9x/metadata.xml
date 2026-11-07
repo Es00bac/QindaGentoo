@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription lang="en">
+		QindaSnes9x is a QindaTK frontend for the Snes9x Super NES emulator on
+		the QindaQt desktop. The recipe builds the pristine upstream Snes9x
+		release with the QindaSnes9x frontend placed at snes9x/qindatk:
+		global menu, QindaTK settings and controls editor, SDL gamepad
+		hot-plug with an automatic SNES layout, save-state slots, rewind,
+		fast-forward and cheats. Snes9x is free for non-commercial use only.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">snes9xgit/snes9x</remote-id>
+	</upstream>
+</pkgmetadata>
