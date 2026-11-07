@@ -71,6 +71,7 @@ src_compile() { :; }
 src_install() {
 	local dest=/opt/qq-campaign-playtest
 	dodir "${dest%/*}"
+	dodoc PLAYTEST.md
 	# The kit is ~15 GB: move it, don't copy it, so the image costs no second copy.
 	mv "${S}" "${ED}${dest}" || die
 	dosym "${dest}/qq-campaign" /usr/bin/qq-campaign-playtest
@@ -80,5 +81,5 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 	einfo "Run qq-campaign-playtest (or Games > Origin of Species: Campaign (playtest))."
-	einfo "Read ${EPREFIX}/opt/qq-campaign-playtest/PLAYTEST.txt first."
+	einfo "Read ${EPREFIX}/opt/qq-campaign-playtest/PLAYTEST.md first."
 }
