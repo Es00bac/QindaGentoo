@@ -1,0 +1,667 @@
+From 8e45ae1f5186a44bb8b92b1756f77350f393af7f Mon Sep 17 00:00:00 2001
+From: Jarrod C <jarrodmcary@gmail.com>
+Date: Fri, 6 Nov 2026 18:38:35 -0700
+Subject: [PATCH] Capture and inject input directly through KWin privileged
+ globals
+
+Capture an output with zkde_screencast_unstable_v1 stream_output and inject
+input with org_kde_kwin_fake_input (keysym) when the compositor grants them,
+falling back to the xdg-desktop-portal path otherwise. Honor KRFB_OUTPUT to
+select the output and KRFB_LISTEN_ADDRESS to bind to a single IPv4 address.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ events/CMakeLists.txt                         |   5 +
+ events/fakeinput/CMakeLists.txt               |  38 +++++
+ events/fakeinput/fakeinputevents.cpp          | 140 ++++++++++++++++++
+ events/fakeinput/fakeinputevents.h            |  54 +++++++
+ events/fakeinput/fakeinputeventsplugin.cpp    |  33 +++++
+ events/fakeinput/fakeinputeventsplugin.h      |  26 ++++
+ framebuffers/pipewire/pw_framebuffer.cpp      | 100 ++++++++++++-
+ framebuffers/pipewire/pw_framebuffer.h        |   2 +
+ .../pipewire/pw_framebufferplugin.cpp         |   3 +-
+ framebuffers/pipewire/screencasting.cpp       |   7 +
+ framebuffers/pipewire/screencasting.h         |   3 +
+ krfb/events.h                                 |   2 +
+ krfb/eventsmanager.cpp                        |   3 +
+ krfb/invitationsrfbserver.cpp                 |   3 +-
+ krfb/org.kde.krfb.desktop                     |   2 +-
+ krfb/rfbserver.cpp                            |   5 +-
+ 16 files changed, 421 insertions(+), 5 deletions(-)
+ create mode 100644 events/fakeinput/CMakeLists.txt
+ create mode 100644 events/fakeinput/fakeinputevents.cpp
+ create mode 100644 events/fakeinput/fakeinputevents.h
+ create mode 100644 events/fakeinput/fakeinputeventsplugin.cpp
+ create mode 100644 events/fakeinput/fakeinputeventsplugin.h
+
+diff --git a/events/CMakeLists.txt b/events/CMakeLists.txt
+index ed85201c..61a8a673 100644
+--- a/events/CMakeLists.txt
++++ b/events/CMakeLists.txt
+@@ -4,3 +4,8 @@ add_subdirectory(x11)
+ if (TARGET K::KPipeWire)
+     add_subdirectory(xdp)
+ endif()
++
++# Direct input through org_kde_kwin_fake_input, preferred over xdp when the compositor offers it
++if (TARGET K::KPipeWire AND TARGET Plasma::KWaylandClient)
++    add_subdirectory(fakeinput)
++endif()
+diff --git a/events/fakeinput/CMakeLists.txt b/events/fakeinput/CMakeLists.txt
+new file mode 100644
+index 00000000..1474d5f9
+--- /dev/null
++++ b/events/fakeinput/CMakeLists.txt
+@@ -0,0 +1,38 @@
++include_directories (${CMAKE_CURRENT_SOURCE_DIR}
++                     ${CMAKE_CURRENT_BINARY_DIR}
++)
++
++set (krfb_events_fakeinput_SRCS
++     fakeinputevents.cpp
++     fakeinputeventsplugin.cpp
++)
++
++add_library (krfb_events_fakeinput MODULE ${krfb_events_fakeinput_SRCS})
++
++if (Qt6_VERSION VERSION_LESS "6.7.1")
++    ecm_add_qtwayland_client_protocol(krfb_events_fakeinput
++        PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml
++        BASENAME fake-input
++    )
++else()
++    if (Qt6_VERSION VERSION_GREATER_EQUAL "6.8.0")
++        set(private_code_option "PRIVATE_CODE")
++    endif()
++    qt6_generate_wayland_protocol_client_sources(krfb_events_fakeinput
++        ${private_code_option}
++        FILES ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml
++    )
++endif()
++
++target_link_libraries (krfb_events_fakeinput
++                       KF6::CoreAddons
++                       Qt::Gui
++                       Plasma::KWaylandClient
++                       Wayland::Client
++                       krfbprivate
++)
++set_target_properties(krfb_events_fakeinput PROPERTIES OUTPUT_NAME fakeinput)
++
++install (TARGETS krfb_events_fakeinput
++         DESTINATION ${KDE_INSTALL_PLUGINDIR}/krfb/events
++)
+diff --git a/events/fakeinput/fakeinputevents.cpp b/events/fakeinput/fakeinputevents.cpp
+new file mode 100644
+index 00000000..47b8e050
+--- /dev/null
++++ b/events/fakeinput/fakeinputevents.cpp
+@@ -0,0 +1,140 @@
++/*
++   This file is part of the KDE project
++
++   SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "fakeinputevents.h"
++
++#include "qwayland-fake-input.h"
++
++#include <KWayland/Client/connection_thread.h>
++#include <KWayland/Client/registry.h>
++
++#include <linux/input.h>
++
++#include <QEventLoop>
++#include <QTimer>
++#include <QDebug>
++
++#include <algorithm>
++
++using namespace KWayland::Client;
++
++// fake_input states: 1 = pressed, 0 = released; axes: 0 = vertical, 1 = horizontal
++// scroll distance of one wheel notch, same as KWin uses
++static const qreal AXIS_STEP = 15.0;
++
++class FakeInputProtocol : public QtWayland::org_kde_kwin_fake_input
++{
++public:
++    FakeInputProtocol(Registry *registry, int id, int version)
++        : QtWayland::org_kde_kwin_fake_input(*registry, id, version)
++    {
++    }
++
++    ~FakeInputProtocol() override
++    {
++        destroy();
++    }
++};
++
++FakeInputEventHandler::FakeInputEventHandler() = default;
++
++FakeInputEventHandler::~FakeInputEventHandler() = default;
++
++FakeInputEventHandler *FakeInputEventHandler::create()
++{
++    auto handler = new FakeInputEventHandler;
++    auto connection = ConnectionThread::fromApplication(handler);
++    if (!connection) {
++        delete handler;
++        return nullptr;
++    }
++
++    auto registry = new Registry(handler);
++
++    bool found = false;
++    quint32 name = 0;
++    quint32 version = 0;
++    QEventLoop loop;
++    QTimer::singleShot(2000, &loop, &QEventLoop::quit);
++    const auto announceConnection = connect(registry, &Registry::interfaceAnnounced, handler, [&](const QByteArray &interface, quint32 n, quint32 v) {
++        if (interface == "org_kde_kwin_fake_input") {
++            found = true;
++            name = n;
++            version = v;
++        }
++    });
++    connect(registry, &Registry::interfacesAnnounced, &loop, &QEventLoop::quit);
++    registry->create(connection);
++    registry->setup();
++    loop.exec();
++    disconnect(announceConnection);
++
++    // keyboard_keysym was added in version 6
++    if (!found || version < 6) {
++        delete handler;
++        return nullptr;
++    }
++
++    handler->m_protocol = std::make_unique<FakeInputProtocol>(registry, name, 6);
++    handler->m_protocol->authenticate(QStringLiteral("krfb"), QStringLiteral("Remote desktop access"));
++    handler->m_connection = connection;
++    connection->flush();
++    return handler;
++}
++
++bool FakeInputEventHandler::isUsable()
++{
++    // the framebuffer must capture an output directly, otherwise we can't map coordinates
++    const auto fb = frameBuffer();
++    m_outputGeometry = fb ? fb->customProperty(QStringLiteral("output_geometry")).toRect() : QRect();
++    return m_outputGeometry.isValid();
++}
++
++void FakeInputEventHandler::handleKeyboard(bool down, rfbKeySym keySym)
++{
++    m_protocol->keyboard_keysym(keySym, down ? 1 : 0);
++    m_connection->flush();
++}
++
++void FakeInputEventHandler::handlePointer(int buttonMask, int x, int y)
++{
++    const auto fb = frameBuffer();
++    if (!fb || fb->width() <= 0 || fb->height() <= 0) {
++        return;
++    }
++
++    if (QPoint(x, y) != m_lastPos) {
++        m_lastPos = QPoint(x, y);
++        // framebuffer pixels -> global logical coordinates
++        x = std::clamp(x, 0, fb->width() - 1);
++        y = std::clamp(y, 0, fb->height() - 1);
++        const qreal gx = m_outputGeometry.x() + x * qreal(m_outputGeometry.width()) / fb->width();
++        const qreal gy = m_outputGeometry.y() + y * qreal(m_outputGeometry.height()) / fb->height();
++        m_protocol->pointer_motion_absolute(wl_fixed_from_double(gx), wl_fixed_from_double(gy));
++    }
++
++    if (buttonMask != m_buttonMask) {
++        // bits 0-2 are the buttons, 3-6 the wheel (up, down, left, right)
++        static const int buttons[] = { BTN_LEFT, BTN_MIDDLE, BTN_RIGHT };
++        for (int i = 0; i < 7; ++i) {
++            const bool was = (m_buttonMask >> i) & 0x01;
++            const bool now = (buttonMask >> i) & 0x01;
++            if (was == now) {
++                continue;
++            }
++            if (i < 3) {
++                m_protocol->button(buttons[i], now ? 1 : 0);
++            } else if (now) {
++                const uint axis = i < 5 ? 0 : 1;
++                // wheel up scrolls negative, wheel left too
++                const qreal step = (i == 3 || i == 5) ? -AXIS_STEP : AXIS_STEP;
++                m_protocol->axis(axis, wl_fixed_from_double(step));
++            }
++        }
++        m_buttonMask = buttonMask;
++    }
++    m_connection->flush();
++}
+diff --git a/events/fakeinput/fakeinputevents.h b/events/fakeinput/fakeinputevents.h
+new file mode 100644
+index 00000000..daf810ea
+--- /dev/null
++++ b/events/fakeinput/fakeinputevents.h
+@@ -0,0 +1,54 @@
++/*
++   This file is part of the KDE project
++
++   SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#ifndef EVENTS_FAKEINPUTEVENTS_H
++#define EVENTS_FAKEINPUTEVENTS_H
++
++#include "../../krfb/events.h"
++
++#include <QPoint>
++#include <QRect>
++#include <memory>
++
++namespace KWayland
++{
++namespace Client
++{
++class ConnectionThread;
++}
++}
++
++class FakeInputProtocol;
++
++/**
++ * Injects input through the privileged org_kde_kwin_fake_input global. Needs a framebuffer
++ * that captures a single output directly and reports its logical geometry through the
++ * "output_geometry" custom property.
++ */
++class FakeInputEventHandler : public EventHandler
++{
++    Q_OBJECT
++public:
++    ~FakeInputEventHandler() override;
++
++    /** @returns nullptr if the global is not available */
++    static FakeInputEventHandler *create();
++
++    bool isUsable() override;
++    void handleKeyboard(bool down, rfbKeySym key) override;
++    void handlePointer(int buttonMask, int x, int y) override;
++
++private:
++    FakeInputEventHandler();
++
++    std::unique_ptr<FakeInputProtocol> m_protocol;
++    KWayland::Client::ConnectionThread *m_connection = nullptr;
++    QRect m_outputGeometry;
++    int m_buttonMask = 0;
++    QPoint m_lastPos = QPoint(-1, -1);
++};
++
++#endif
+diff --git a/events/fakeinput/fakeinputeventsplugin.cpp b/events/fakeinput/fakeinputeventsplugin.cpp
+new file mode 100644
+index 00000000..76c17faa
+--- /dev/null
++++ b/events/fakeinput/fakeinputeventsplugin.cpp
+@@ -0,0 +1,33 @@
++/*
++   This file is part of the KDE project
++
++   SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "fakeinputeventsplugin.h"
++
++#include "fakeinputevents.h"
++
++#include <KPluginFactory>
++
++#include <QGuiApplication>
++
++K_PLUGIN_CLASS(FakeInputEventsPlugin)
++
++FakeInputEventsPlugin::FakeInputEventsPlugin(QObject *parent, const QVariantList &args)
++    : EventsPlugin(parent, args)
++{
++}
++
++EventHandler *FakeInputEventsPlugin::eventHandler()
++{
++    // works only under Wayland, and only if the compositor grants org_kde_kwin_fake_input
++    if (QGuiApplication::platformName() != QLatin1String("wayland")) {
++        return nullptr;
++    }
++
++    // returns nullptr if unavailable, EventsManager then tries the next plugin (xdp)
++    return FakeInputEventHandler::create();
++}
++
++#include "fakeinputeventsplugin.moc"
+diff --git a/events/fakeinput/fakeinputeventsplugin.h b/events/fakeinput/fakeinputeventsplugin.h
+new file mode 100644
+index 00000000..028cec95
+--- /dev/null
++++ b/events/fakeinput/fakeinputeventsplugin.h
+@@ -0,0 +1,26 @@
++/*
++   This file is part of the KDE project
++
++   SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#ifndef KRFB_EVENTS_FAKEINPUT_FAKEINPUTEVENTSPLUGIN_H
++#define KRFB_EVENTS_FAKEINPUT_FAKEINPUTEVENTSPLUGIN_H
++
++#include "eventsplugin.h"
++
++class EventHandler;
++
++class FakeInputEventsPlugin : public EventsPlugin
++{
++    Q_OBJECT
++public:
++    FakeInputEventsPlugin(QObject *parent, const QVariantList &args);
++
++    EventHandler *eventHandler() override;
++
++private:
++    Q_DISABLE_COPY(FakeInputEventsPlugin)
++};
++
++#endif  // Header guard
+diff --git a/framebuffers/pipewire/pw_framebuffer.cpp b/framebuffers/pipewire/pw_framebuffer.cpp
+index 784b075f..080e22ff 100644
+--- a/framebuffers/pipewire/pw_framebuffer.cpp
++++ b/framebuffers/pipewire/pw_framebuffer.cpp
+@@ -13,6 +13,8 @@
+ 
+ // Qt
+ #include <QCoreApplication>
++#include <QEventLoop>
++#include <QTimer>
+ #include <QGuiApplication>
+ #include <QScreen>
+ #include <QSocketNotifier>
+@@ -23,6 +25,7 @@
+ #include <KSharedConfig>
+ 
+ #include <KWayland/Client/connection_thread.h>
++#include <KWayland/Client/output.h>
+ #include <KWayland/Client/registry.h>
+ 
+ // pipewire
+@@ -100,6 +103,9 @@ private:
+     // screen geometry holder
+     QSize videoSize;
+ 
++    // logical geometry of the output captured directly, invalid otherwise
++    QRect outputGeometry;
++
+     // sanity indicator
+     bool isValid = true;
+     std::unique_ptr<PipeWireSourceStream> stream;
+@@ -364,8 +370,8 @@ void PWFrameBuffer::Private::handleFrame(const PipeWireFrame &frame)
+ 
+ #if KPIPEWIRE60
+     if (frame.image) {
+-        memcpy(q->fb, frame.image->constBits(), frame.image->sizeInBytes());
+         setVideoSize(frame.image->size());
++        memcpy(q->fb, frame.image->constBits(), frame.image->sizeInBytes());
+     }
+ #else
+     if (frame.dataFrame) {
+@@ -462,6 +468,94 @@ void PWFrameBuffer::startVirtualMonitor(const QString& name, const QSize& resolu
+     registry->setup();
+ }
+ 
++bool PWFrameBuffer::startOutputCapture()
++{
++    using namespace KWayland::Client;
++    auto connection = ConnectionThread::fromApplication(this);
++    if (!connection) {
++        return false;
++    }
++
++    auto registry = new Registry(this);
++    bool hasScreencast = false;
++    quint32 screencastName = 0;
++    quint32 screencastVersion = 0;
++    const auto announceConnection = connect(registry, &Registry::interfaceAnnounced, this, [&](const QByteArray &interfaceName, quint32 wlname, quint32 version) {
++        if (interfaceName == "zkde_screencast_unstable_v1") {
++            hasScreencast = true;
++            screencastName = wlname;
++            screencastVersion = version;
++        }
++    });
++
++    // wait for the initial list of globals
++    QEventLoop loop;
++    QTimer::singleShot(2000, &loop, &QEventLoop::quit);
++    connect(registry, &Registry::interfacesAnnounced, &loop, &QEventLoop::quit);
++    registry->create(connection);
++    registry->setup();
++    loop.exec();
++    disconnect(announceConnection);
++    if (!hasScreencast) {
++        delete registry;
++        return false;
++    }
++
++    // bind all outputs and wait until their properties (name, mode, position) are known
++    QList<Output *> outputs;
++    int pending = 0;
++    for (const auto &announced : registry->interfaces(Registry::Interface::Output)) {
++        auto output = registry->createOutput(announced.name, announced.version, registry);
++        outputs.append(output);
++        ++pending;
++        connect(output, &Output::changed, &loop, [&pending, &loop, output] {
++            if (output->property("krfbReady").isNull()) {
++                output->setProperty("krfbReady", true);
++                if (--pending == 0) {
++                    loop.quit();
++                }
++            }
++        });
++    }
++    if (pending > 0) {
++        QTimer::singleShot(2000, &loop, &QEventLoop::quit);
++        loop.exec();
++    }
++
++    const QString wanted = qEnvironmentVariable("KRFB_OUTPUT");
++    Output *chosen = nullptr;
++    for (auto output : std::as_const(outputs)) {
++        if (output->isValid() && (wanted.isEmpty() || output->name() == wanted)) {
++            chosen = output;
++            break;
++        }
++    }
++    if (!chosen) {
++        qCWarning(KRFB_FB_PIPEWIRE) << "No matching output for direct capture:" << wanted;
++        delete registry;
++        return false;
++    }
++
++    const int scale = qMax(1, chosen->scale());
++    const QSize pixelSize = chosen->pixelSize();
++    d->outputGeometry = QRect(chosen->globalPosition(), pixelSize / scale);
++    d->setVideoSize(pixelSize);
++    qCInfo(KRFB_FB_PIPEWIRE) << "Capturing output" << chosen->name() << pixelSize << "at" << d->outputGeometry;
++
++    auto screencasting = new Screencasting(registry, screencastName, screencastVersion, this);
++    auto stream = screencasting->createOutputStream(*chosen, Screencasting::Embedded);
++    connect(stream, &ScreencastingStream::created, this, [this] (quint32 nodeId) {
++        d->stream->createStream(nodeId, 0);
++    });
++    connect(stream, &ScreencastingStream::failed, this, [] (const QString &error) {
++        qCWarning(KRFB_FB_PIPEWIRE) << "Screencast stream failed:" << error;
++    });
++    connect(stream, &ScreencastingStream::closed, this, [] {
++        qCWarning(KRFB_FB_PIPEWIRE) << "Screencast stream closed";
++    });
++    return true;
++}
++
+ int PWFrameBuffer::depth()
+ {
+     return 32;
+@@ -514,6 +608,10 @@ QVariant PWFrameBuffer::customProperty(const QString &property) const
+         return QVariant::fromValue<QDBusObjectPath>(d->sessionPath);
+     }
+ 
++    if (property == QLatin1String("output_geometry") && d->outputGeometry.isValid()) {
++        return d->outputGeometry;
++    }
++
+     return FrameBuffer::customProperty(property);
+ }
+ 
+diff --git a/framebuffers/pipewire/pw_framebuffer.h b/framebuffers/pipewire/pw_framebuffer.h
+index 5b94f92f..f40dd60e 100644
+--- a/framebuffers/pipewire/pw_framebuffer.h
++++ b/framebuffers/pipewire/pw_framebuffer.h
+@@ -32,6 +32,8 @@ public:
+ 
+     void initDBus();
+     void startVirtualMonitor(const QString &name, const QSize &resolution, qreal dpr);
++    /** Captures an output through zkde_screencast_unstable_v1, @returns false if the global is unavailable */
++    bool startOutputCapture();
+ 
+     int  depth() override;
+     int  height() override;
+diff --git a/framebuffers/pipewire/pw_framebufferplugin.cpp b/framebuffers/pipewire/pw_framebufferplugin.cpp
+index b8b92b10..58cb45a1 100644
+--- a/framebuffers/pipewire/pw_framebufferplugin.cpp
++++ b/framebuffers/pipewire/pw_framebufferplugin.cpp
+@@ -22,7 +22,8 @@ FrameBuffer *PWFrameBufferPlugin::frameBuffer(const QVariantMap &args)
+     auto pwfb = new PWFrameBuffer;
+     if (args.contains(QLatin1String("name"))) {
+         pwfb->startVirtualMonitor(args[QStringLiteral("name")].toString(), args[QStringLiteral("resolution")].toSize(), args[QStringLiteral("scale")].toDouble());
+-    } else {
++    } else if (!pwfb->startOutputCapture()) {
++        // No direct capture available (stock compositor): go through the portal.
+         // D-Bus is most important in XDG-Desktop-Portals init chain, no toys for us if something is wrong with XDP
+         // PipeWire connectivity is initialized after D-Bus session is started
+         pwfb->initDBus();
+diff --git a/framebuffers/pipewire/screencasting.cpp b/framebuffers/pipewire/screencasting.cpp
+index c338699f..30d28396 100644
+--- a/framebuffers/pipewire/screencasting.cpp
++++ b/framebuffers/pipewire/screencasting.cpp
+@@ -106,6 +106,13 @@ ScreencastingStream * Screencasting::createVirtualMonitorStream(const QString& n
+     return stream;
+ }
+ 
++ScreencastingStream *Screencasting::createOutputStream(wl_output *output, Screencasting::CursorMode mode)
++{
++    auto stream = new ScreencastingStream(this);
++    stream->d->init(d->stream_output(output, mode));
++    return stream;
++}
++
+ void Screencasting::setup(::zkde_screencast_unstable_v1 *screencasting)
+ {
+     d.reset(new ScreencastingPrivate(screencasting, this));
+diff --git a/framebuffers/pipewire/screencasting.h b/framebuffers/pipewire/screencasting.h
+index a591d281..969b21c8 100644
+--- a/framebuffers/pipewire/screencasting.h
++++ b/framebuffers/pipewire/screencasting.h
+@@ -12,6 +12,7 @@
+ #include <optional>
+ 
+ struct zkde_screencast_unstable_v1;
++struct wl_output;
+ 
+ namespace KWayland
+ {
+@@ -62,6 +63,8 @@ public:
+ 
+     ScreencastingStream *createVirtualMonitorStream(const QString &name, const QSize &resolution, qreal dpr, CursorMode mode);
+ 
++    ScreencastingStream *createOutputStream(wl_output *output, CursorMode mode);
++
+     void setup(zkde_screencast_unstable_v1 *screencasting);
+     void destroy();
+ 
+diff --git a/krfb/events.h b/krfb/events.h
+index 77a1d4a1..8dafeaae 100644
+--- a/krfb/events.h
++++ b/krfb/events.h
+@@ -26,6 +26,8 @@ public:
+     ~EventHandler() override = default;
+     virtual void handleKeyboard(bool down, rfbKeySym key) = 0;
+     virtual void handlePointer(int buttonMask, int x, int y) = 0;
++    /** Checked once the framebuffer is set; an unusable handler is skipped for the next plugin. */
++    virtual bool isUsable() { return true; }
+ 
+     void setFrameBufferPlugin(const QSharedPointer<FrameBuffer> &frameBuffer);
+     QSharedPointer<FrameBuffer> frameBuffer();
+diff --git a/krfb/eventsmanager.cpp b/krfb/eventsmanager.cpp
+index 3061c9dd..c9b0aa8e 100644
+--- a/krfb/eventsmanager.cpp
++++ b/krfb/eventsmanager.cpp
+@@ -53,6 +53,9 @@ QSharedPointer<EventHandler> EventsManager::eventHandler()
+         QSharedPointer<EventHandler> eventHandler(it.value()->eventHandler());
+         if (eventHandler) {
+             eventHandler->setFrameBufferPlugin(RfbServerManager::instance()->framebuffer());
++            if (!eventHandler->isUsable()) {
++                continue;
++            }
+             return eventHandler;
+         }
+     }
+diff --git a/krfb/invitationsrfbserver.cpp b/krfb/invitationsrfbserver.cpp
+index 5e1947e7..14673e27 100644
+--- a/krfb/invitationsrfbserver.cpp
++++ b/krfb/invitationsrfbserver.cpp
+@@ -41,7 +41,8 @@ void InvitationsRfbServer::init()
+                 QHostInfo::localHostName()),
+             QStringLiteral("_rfb._tcp"),
+             KrfbConfig::port());
+-    instance->setListeningAddress("0.0.0.0");
++    const QByteArray listenAddress = qgetenv("KRFB_LISTEN_ADDRESS");
++    instance->setListeningAddress(listenAddress.isEmpty() ? QByteArray("0.0.0.0") : listenAddress);
+     instance->setListeningPort(KrfbConfig::port());
+     instance->setPasswordRequired(true);
+ 
+diff --git a/krfb/org.kde.krfb.desktop b/krfb/org.kde.krfb.desktop
+index 1e85536c..23441065 100755
+--- a/krfb/org.kde.krfb.desktop
++++ b/krfb/org.kde.krfb.desktop
+@@ -191,4 +191,4 @@ Comment[zh_HK]=桌面分享
+ Comment[zh_TW]=桌面分享
+ Categories=Qt;KDE;Network;RemoteAccess;
+ X-DBUS-ServiceName=org.kde.krfb
+-X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input,org_kde_kwin_remote_access_manager
++X-KDE-Wayland-Interfaces=org_kde_kwin_fake_input,org_kde_kwin_remote_access_manager,zkde_screencast_unstable_v1
+diff --git a/krfb/rfbserver.cpp b/krfb/rfbserver.cpp
+index e5a00bed..d7e26931 100644
+--- a/krfb/rfbserver.cpp
++++ b/krfb/rfbserver.cpp
+@@ -9,6 +9,7 @@
+ #include "rfbserver.h"
+ #include "rfbservermanager.h"
+ #include "krfbdebug.h"
++#include <arpa/inet.h>
+ #include <QSocketNotifier>
+ #include <QApplication>
+ #include <QClipboard>
+@@ -100,6 +101,8 @@ bool RfbServer::start()
+ 
+     if (listeningAddress() != "0.0.0.0") {
+         strncpy(d->screen->thisHost, listeningAddress().constData(), 254);
++        // bind to that IPv4 address only
++        d->screen->listenInterface = inet_addr(listeningAddress().constData());
+     }
+ 
+     if (listeningPort() == 0) {
+@@ -107,7 +110,7 @@ bool RfbServer::start()
+     }
+ 
+     d->screen->port = listeningPort();
+-    d->screen->ipv6port = listeningPort();
++    d->screen->ipv6port = listeningAddress() != "0.0.0.0" ? 0 : listeningPort();
+ 
+     // Disable/Enable password checking
+     if (passwordRequired()) {
+-- 
+2.55.0
+
