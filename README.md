@@ -988,6 +988,30 @@ plugin remain running; five DualSense profiles are updated and five other
 profiles plus saved motion speeds are preserved. The shared r32 catalog remains
 unchanged. No model worker or independent model review was launched.
 
+### Controller focus repair over r49 (2026-11-07)
+
+`gui-wm/qindaqt-desktop-0.1.0_pre20261002-r50` is a controller-only repair over
+the exact signed r49 image. Source `eb7595bcb` is r49's pin `0831fd09c` plus
+ADR-0447 in `src/controllers`: a process the focused application started through a
+session boundary (a terminal tab, an agent shell) is a separate program. Before
+this, a focused QQTerm paused the owner's DualSense (pointer and dictation) while
+agents ran headless `qinda-origin` tests from its tabs. Only one Wine prefix still
+relates two programs across sessions. Focused games, gamescope, same-session
+launchers, Wine and Steam keep priority.
+
+The recipe builds only the controller plugin from `src/controllers/standalone`.
+`files/qindaqt-desktop-r49-repack.py` authenticates the signed r49 package
+(87,644,160 bytes, SHA-256
+`4a1d6310f4b36b2466f03dff3c80f07b8568be1085f12044e9c56fc29eda6407`) with the
+pinned qinda public key, its embedded recipe and its 2,728-path ledger. The
+recipe then installs the new plugin as `qindaqt_controllers_r50.so` in place of
+`qindaqt_controllers.so`, so the running compositor can adopt it without a
+restart. A non-root image-stage install verifies that the r50 image equals r49
+except for that plugin swap. Controller ctest passes 16/16 groups, and focus
+ownership passes 23/23. Copy the r49 binary package from
+`/var/cache/binpkgs/gui-wm/qindaqt-desktop/` into DISTDIR before building.
+This recipe does not change `metadata/qinda-delivery`.
+
 ## MOSS Image native studio (2026-10-20)
 
 The optional `media-gfx/qindamoss-0.1.0_p20261020-r4` is installed on qinda
