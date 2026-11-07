@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>Sloom Software LLC</name>
+	</maintainer>
+	<longdescription>Prebuilt single-player campaign playtest kit for Qind Qompany: Origin of Species. Fetch-restricted; the archive is supplied through qinda-sync.</longdescription>
+</pkgmetadata>

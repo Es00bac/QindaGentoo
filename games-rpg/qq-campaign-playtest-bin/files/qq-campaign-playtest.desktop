@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Qind Qompany: Origin of Species: Campaign (playtest)
+Comment=Single-player campaign playtest build
+Exec=qq-campaign-playtest
+Icon=applications-games
+Terminal=false
+Categories=Game;RolePlaying;
+StartupNotify=true
