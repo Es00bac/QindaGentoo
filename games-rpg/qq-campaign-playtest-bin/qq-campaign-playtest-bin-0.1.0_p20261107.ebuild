@@ -75,6 +75,9 @@ src_compile() { :; }
 
 src_install() {
 	local dest=/opt/qq-campaign-playtest
+	# The 20261107 kit carried 2,105 owner-only (0600) assets; installed root-owned, the player
+	# could read no models. Everything in the kit is game data or the launcher: all readable.
+	chmod -R a+rX "${S}" || die
 	dodir "${dest%/*}"
 	dodoc PLAYTEST.md
 	# The kit is ~15 GB: move it, don't copy it, so the image costs no second copy.
