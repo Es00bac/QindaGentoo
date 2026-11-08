@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription>
+		Versilian Community Sample Library: CC0 percussion, bells, gongs, drums and other idiophones. Installed to /usr/share/sounds/vcsl for the QindaQt game score renderer.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">sgossner/VCSL</remote-id>
+	</upstream>
+</pkgmetadata>

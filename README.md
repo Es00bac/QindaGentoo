@@ -24,6 +24,8 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `dev-util/electron-bin` | Electron official Linux release archive, one slot per major (`/opt/electron-bin-44`, `electron-44` launcher, setuid `chrome-sandbox`); optional runtime for Electron desktop apps |
 | `media-gfx/qindastudio` | `QindaStudio` |
 | `media-gfx/qindapaint` | `QindaPaint` (native Rust brush engine and QindaTK painting interface; optional preview package) |
+| `media-sound/vsco2-ce` | CC0 orchestral sample library (SFZ) for the Origin game score renderer, installed to `/usr/share/sounds/vsco2-ce` (not developed here; 2.3 GB) |
+| `media-sound/vcsl` | CC0 Versilian Community Sample Library (percussion, bells, gongs), installed to `/usr/share/sounds/vcsl` (not developed here) |
 | `media-gfx/qindamoss` | `QindaMOSS` (native QindaTK MOSS Image studio) |
 | `media-gfx/animator` | `Animator` (agent-operated animation studio as an Electron desktop app; live ebuild of the hub's `main`, reads the `~/git/Animator.git` mirror; optional, keyworded `**` in the profile) |
 | `sci-ml/stable-diffusion-cpp`, `sci-ml/moss-image-models` | Pinned native Vulkan runtime and MOSS Base/SFT model data |
