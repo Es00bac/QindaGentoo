@@ -66,6 +66,11 @@ pkg_nofetch() {
 	einfo "See QQ_SP/docs/21_PLAYTEST_DELIVERY.md."
 }
 
+src_unpack() {
+	# Portage's default unpack skips .tar.zst here ("Skipping unpack"): extract it explicitly.
+	tar -C "${WORKDIR}" -I zstd -xf "${DISTDIR}/${A}" || die
+}
+
 src_compile() { :; }
 
 src_install() {
