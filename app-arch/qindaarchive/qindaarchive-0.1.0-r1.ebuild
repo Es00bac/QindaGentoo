@@ -9,14 +9,15 @@ DESCRIPTION="Native QindaTK archive manager for ZIP, 7z, RAR, tar and many more 
 HOMEPAGE="https://github.com/Es00bac"
 SRC_URI="${PF}.tar.xz"
 
+# The archive file name carries the revision; its root directory does not.
+S="${WORKDIR}/${P}"
+
 LICENSE="LGPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="+cab +compressors +installers +legacy +rar +rar-create +squashfs test unar"
 RESTRICT="fetch !test? ( test )"
 
-# The archive file name carries the revision; its root directory does not.
-S="${WORKDIR}/${P}"
 
 RDEPEND="
 	>=dev-libs/qindatk-0.1.0-r19
