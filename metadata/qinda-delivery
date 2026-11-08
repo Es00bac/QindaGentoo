@@ -235,3 +235,9 @@
 # rewind, cheats); 11-check headless smoke test passes in the Portage sandbox.
 # The Snes9x core is non-commercial; the recipe is bindist restricted.
 =games-emulation/qindasnes9x-1.63_p20261107
+
+# QindaArchive b0ec199: QindaTK archive manager (75 formats via libarchive,
+# 7-Zip and per-format backends); 17 test suites pass, real-file read/create
+# sweep checked on qinda. r1 enables rar-create (owner decision 2026-11-08):
+# app-arch/rar is trialware and needs a licence after 40 days.
+=app-arch/qindaarchive-0.1.0-r1

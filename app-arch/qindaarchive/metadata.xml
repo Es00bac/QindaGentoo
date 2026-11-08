@@ -8,7 +8,7 @@
     <flag name="installers">Unpack Inno Setup and InstallShield installers with <pkg>app-arch/innoextract</pkg> and <pkg>app-arch/unshield</pkg></flag>
     <flag name="legacy">Handle classic archivers: LHA, ARJ, ACE and Zoo (<pkg>app-arch/lha</pkg>, <pkg>app-arch/arj</pkg>, <pkg>app-arch/unace</pkg>, <pkg>app-arch/zoo</pkg>)</flag>
     <flag name="rar">Read and test RAR archives with <pkg>app-arch/unrar</pkg></flag>
-    <flag name="rar-create">Create and modify RAR archives with the proprietary trialware <pkg>app-arch/rar</pkg> (off by default)</flag>
+    <flag name="rar-create">Create and modify RAR archives with the proprietary trialware <pkg>app-arch/rar</pkg> (on by default; rar needs a licence after its 40-day trial)</flag>
     <flag name="squashfs">Read and create SquashFS images and AppImages with <pkg>sys-fs/squashfs-tools</pkg></flag>
     <flag name="unar">Read StuffIt, ALZip, Compact Pro and other exotic formats with <pkg>app-arch/unar</pkg> (off by default; needs gcc[objc])</flag>
   </use>
