@@ -18,7 +18,6 @@ KEYWORDS="~amd64"
 IUSE="+cab +compressors +installers +legacy +rar +rar-create +squashfs test unar"
 RESTRICT="fetch !test? ( test )"
 
-
 RDEPEND="
 	>=dev-libs/qindatk-0.1.0-r19
 	dev-qt/qtbase:6[concurrent,gui,widgets]
