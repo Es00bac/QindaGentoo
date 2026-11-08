@@ -229,3 +229,9 @@
 # QindaBorders 8cade61: keyboard and mouse sharing between qinda and qinda-top
 # (InputCapture portal + uinput over Tailscale); live-tested both ways.
 =gui-apps/qindaborders-0.1.0_p20261103
+
+# QindaSnes9x d9547e6: the Snes9x 1.63 SNES emulator with the QindaTK interface
+# (global menu, controls editor, gamepad hot-plug with the SNES layout, states,
+# rewind, cheats); 11-check headless smoke test passes in the Portage sandbox.
+# The Snes9x core is non-commercial; the recipe is bindist restricted.
+=games-emulation/qindasnes9x-1.63_p20261107

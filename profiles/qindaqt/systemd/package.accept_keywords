@@ -167,6 +167,6 @@ gui-apps/fscc-native ~amd64
 # Optional local microphone sound amplifier; monitoring starts stopped.
 app-accessibility/qindahear ~amd64
 
-# Optional SNES emulator (Snes9x core, QindaTK frontend); explicit
-# installation only, never selected by @profile or delivery.
+# SNES emulator (Snes9x core, QindaTK frontend); part of qinda-delivery,
+# not of @profile, like the other delivered applications and games.
 games-emulation/qindasnes9x ~amd64
