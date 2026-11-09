@@ -184,6 +184,17 @@ Express, both tracks appeared in the native language menu, English started
 selected, and both manual switches worked. All 16 offline checks pass. Earlier
 recipes and distfiles remain immutable; the package remains optional.
 
+Revision 0.1.0_p20261109-r1 pins `f48313e` and restores the moved
+SolarMovies catalog on desktop and Roku. Concurrent compatible-domain checks
+have a 3.5-second limit; server 6 starts first, with successful servers reused
+for the session and checked anew after relaunch. It supports progressive MP4
+and wrapped HLS media through the private gateway. All 16 offline targets
+pass. Ramayana: Rise of a Legend played on the desktop and beyond 118 seconds
+on the Roku Express through server 5 after server 6 failed decoding. That
+fallback supplies Telugu only; English preference still requires an explicit
+available-audio choice. FFmpeg 8.1 or newer is required. Earlier recipes and
+distfiles remain immutable; this optional package is not added to delivery.
+
 ### Removable media
 
 `gui-apps/qindaqt-removable-media` owns the removable-media executable, launcher
