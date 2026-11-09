@@ -175,6 +175,15 @@ beyond 691 seconds; 635 English subtitle cues were delivered. All 16 offline
 checks pass. This validates startup, continuity and seek/resume, rather than a
 complete episode or every source edge. The initial snapshot remains immutable.
 
+Snapshot 0.1.0_p20261109 pins `1dbc6a4` and preserves all Roku audio tracks,
+selects English by default and retains English-bearing lower-quality source
+renditions. Explicit native track choices persist per series; ordinary playback
+no longer creates an implicit language override. Sources without English wait
+for a Japanese/captions opt-in, and paused sessions stay alive. On the Roku
+Express, both tracks appeared in the native language menu, English started
+selected, and both manual switches worked. All 16 offline checks pass. Earlier
+recipes and distfiles remain immutable; the package remains optional.
+
 ### Removable media
 
 `gui-apps/qindaqt-removable-media` owns the removable-media executable, launcher
