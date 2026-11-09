@@ -157,6 +157,16 @@ identity and library backup format remain compatible with QindaAnime;
 All eleven offline tests pass, with visual checks at 1320×820 and 940×620
 and launcher checks under X11. This optional package remains explicitly selected.
 
+Snapshot 0.1.0_p20261108 pins `a8fc3b0`, restores Anime Nexus cover art with
+referrer-aware requests and libavif decoding, and adds a native Roku app with a
+Portage-owned companion, user service and sideload helpers. The companion handles
+anonymous verification, JPEG artwork and seekable H.264/AAC video. All 16 offline
+checks pass; Roku Express device checks cover live catalog artwork plus native
+synthetic playback, pause, seeking, resume and favorites. Selected live episodes
+authenticated but hit an upstream CDN TLS failure, so live playback is not claimed.
+The Roku README documents pairing, the per-device firewall rule and service setup.
+The package remains optional; earlier recipes and distfiles are preserved.
+
 ### Removable media
 
 `gui-apps/qindaqt-removable-media` owns the removable-media executable, launcher
