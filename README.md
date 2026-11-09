@@ -167,6 +167,14 @@ authenticated but hit an upstream CDN TLS failure, so live playback is not claim
 The Roku README documents pairing, the per-device firewall rule and service setup.
 The package remains optional; earlier recipes and distfiles are preserved.
 
+Revision 0.1.0_p20261108-r1 pins `961714f` and adds the site's advertised-edge
+probe/selection to the shared desktop/Roku protocol. It chooses a working HTTPS
+CDN without changing API masters, paths or resource-token scope. The actual Roku
+played Overgeared episode 1 beyond 229 seconds, sought to 688 seconds and resumed
+beyond 691 seconds; 635 English subtitle cues were delivered. All 16 offline
+checks pass. This validates startup, continuity and seek/resume, rather than a
+complete episode or every source edge. The initial snapshot remains immutable.
+
 ### Removable media
 
 `gui-apps/qindaqt-removable-media` owns the removable-media executable, launcher
