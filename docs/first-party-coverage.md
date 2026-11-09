@@ -17,6 +17,7 @@ Publishing a repository does not change those contracts.
 | `container-wm` / `QindaQt` | `gui-wm/qindaqt-desktop`; `gui-apps/qindaqt-apps`, `qindaqt-system-monitor`, `qindaqt-removable-media`, `qindaqt-windows-runner`, `qindaqt-android-applications`; `media-plugins/obs-qindaqt` | Desktop and independently versioned components; existing exact delivery controls adoption. |
 | `qindaqt-kwin` | `gui-wm/qindaqt-kwin` | Co-installable compositor fork with its exact plugin ABI. |
 | `QindaTK` | `dev-libs/qindatk`, `dev-libs/qindatk-raster` | Shared toolkit and pure QML/raster companion. |
+| `CDNSP` (qinda hub) | `gui-apps/qinda-cdnsp` | Optional native QindaTK Switch/Switch 2 ROM library and HTTP(S) downloader; user-configured catalogs, no bundled ROM inventory or Nintendo CDN backend. |
 | `QindaCode` (qinda hub) | `dev-util/qindacode` | Optional native coding workspace; default local backend is the separate `dev-util/opencode2-bin` package. No service or model turn starts during installation. |
 | `QindaOffice` | `gui-apps/qindaoffice` | Native office applications; archived dependencies stay vendored. |
 | `QindaStudio` | `media-gfx/qindastudio` | Graphics application; this is its current category, not the old `gui-wm` README name. |

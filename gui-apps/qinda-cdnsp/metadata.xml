@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>qindaqt@example.invalid</email>
+    <name>Qinda contributors</name>
+  </maintainer>
+  <longdescription>
+    Qinda CDNSP is an independent native QindaTK interface inspired by CDNSP-GUI.
+    It provides Switch and Switch 2 catalogs, local ROM indexing, persistent
+    HTTP(S) downloads, range resume, and optional SHA-256 verification.
+    Source catalogs are user-configured; no Nintendo CDN backend or keys are
+    bundled. The first-party source of truth is qinda:~/git/CDNSP.git.
+  </longdescription>
+</pkgmetadata>
