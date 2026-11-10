@@ -1183,6 +1183,26 @@ activation-helper install stanza. `pkgcheck` exits 0 with inherited exact-6.6.6
 LayerShellQt/KWayland availability and cross-profile solvability findings; this
 revision does not change those dependency expressions.
 
+## QQ_Term 0.3.2 — cursor visibility and responsiveness
+
+`gui-apps/qqterm-0.3.2` pins QindaQt_Apps `a431eb6`. Exact fixed-row
+viewport geometry keeps the live screen/cursor visible after startup, resizing,
+history eviction and zoom; a scrolled reader stays anchored to the same text.
+Changed rows prepare paint data on the GUI thread. Unchanged rows avoid
+repainting, compatible ASCII draws in runs, and Unicode/fallback glyphs keep
+their cell positions and clipping. Toolkit ABI subslot 18 is retained.
+
+All six private application regression groups pass (45 QtTest results plus the
+D-Bus process fixture). Pixel comparisons and startup/output captures pass;
+300 repeated 120-cell row paints take 10–12 ms versus 263 ms before the repair.
+That is a rendering-path measurement, not an overall application speed ratio.
+The existing reflow/logical-copy gaps remain open. Historical recipes are kept.
+
+Install only this update with
+`qinda-sync packages '=gui-apps/qqterm-0.3.2'`. Existing processes keep their
+loaded code; `qqterm --new-instance` opens the updated executable without
+closing an older terminal. Build limits come from Portage unchanged.
+
 ## QQ_Term 0.3.1 — verified interaction repairs
 
 `gui-apps/qqterm-0.3.1` pins QindaQt_Apps `44088c4` and retains QindaTK ABI
