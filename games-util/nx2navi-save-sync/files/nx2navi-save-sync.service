@@ -1,0 +1,13 @@
+[Unit]
+Description=Ocarina of Time saves over the private tailnet
+ConditionPathExists=%h/.config/nx2navi/tailnet.json
+
+[Service]
+ExecStart=/usr/bin/nx2navi-save-sync
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

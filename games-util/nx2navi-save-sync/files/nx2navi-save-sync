@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/share/nx2navi-save-sync/tools/save_sync.py "$@"

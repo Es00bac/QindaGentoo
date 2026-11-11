@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <upstream><remote-id type="github">tangerineturtle1/NX2navi</remote-id></upstream>
+  <longdescription lang="en">Private ARM64 Android candidate for the owner's S26 Ultra, with Xbox controller prompts and tailnet save pairing. Successful phone game startup still needs verification.</longdescription>
+</pkgmetadata>

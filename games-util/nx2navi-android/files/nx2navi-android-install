@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /opt/nx2navi-android/tools/install_android.py "$@"

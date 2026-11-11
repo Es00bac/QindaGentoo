@@ -173,3 +173,6 @@ app-accessibility/qindahear ~amd64
 # not of @profile, like the other delivered applications and games.
 games-emulation/qindasnes9x ~amd64
 games-action/nx2navi-local-bin ~amd64
+
+# Optional personal Android payload and resumable installer; no default installation.
+games-util/nx2navi-android ~amd64
