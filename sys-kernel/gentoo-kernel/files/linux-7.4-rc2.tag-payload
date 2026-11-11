@@ -1,0 +1,6 @@
+object 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+type commit
+tag v7.4-rc2
+tagger Linus Torvalds <torvalds@linux-foundation.org> 1794183740 -0800
+
+Linux 7.4-rc2

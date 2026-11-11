@@ -77,3 +77,31 @@ external-module rebuilds are enabled.
 newer Python compatibility in the inherited eclass. This host uses Python
 3.14. Native boot adoption remains pending: the running kernel at handoff is
 6.18.48, and the security fix takes effect after rebooting into 7.3.1.
+
+## Linux 7.4-rc2, 2026-11-11
+
+The optional `gentoo-kernel-7.4_rc2` recipe is based on Gentoo's current
+7.3.4 distribution recipe, with the 7.3.1 Gentoo patchset and Fedora 7.3.1
+configuration updated by Kconfig for 7.4. It pins Torvalds's upstream commit
+`7475ea8b58616b33c04afb976cf0fbaad9dd63fb` from the signed `v7.4-rc2` tag.
+Only amd64 is keyworded. Existing kernel versions are retained.
+
+Kernel.org's snapshot HTTP endpoint refused this environment's requests, so
+the archive comes from Torvalds's official GitHub mirror at the exact commit.
+`USE=verify-sig` verifies Linus's tag signature with Portage's kernel signing
+keys. The verifier checks the commit object's hash against that signed tag
+and reconstructs the Git tree hash from every extracted file, executable
+mode and symlink before applying any patches. The archive is also pinned in
+the Portage Manifest. The signature metadata was obtained using a shallow,
+object-filtered fetch of the signed upstream tag.
+
+Install `sys-kernel/qinda-top-kernel-config` before the laptop build to pin
+its hardware and hotplug requirements without reducing broad distribution
+support. The existing eclasses provide initramfs generation, external-module
+rebuilds and kernel-install boot hooks. Build and installation verification
+will be recorded here when complete.
+
+The Gentoo legacy-Bluetooth patch is rebased for the 7.4 conversion of
+`hci_conn.flags` from a scalar to a bitmap array; its bit-operation argument
+uses `conn->flags` instead of `&conn->flags`. The compatibility behavior is
+unchanged. The other eight distribution patches apply unchanged.
