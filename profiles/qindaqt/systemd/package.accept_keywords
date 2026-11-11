@@ -56,6 +56,7 @@ media-plugins/obs-qindaqt ~amd64
 # Venus Pro Config (QindaVenusPro) and the python-hidapi binding it opens the mouse with.
 app-misc/venusprolinux ~amd64
 dev-python/hidapi ~amd64
+dev-python/zbic ~amd64
 # QindaLlamaWatch: QindaTK monitor for a remote llama.cpp server.
 gui-apps/qindallamawatch ~amd64
 # QindaFirewall: plain-English firewall and break-in monitor.
