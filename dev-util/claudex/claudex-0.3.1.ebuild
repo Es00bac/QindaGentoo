@@ -1,0 +1,316 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+RUST_MIN_VER="1.89.0"
+
+CRATES="
+	aho-corasick@1.1.5
+	allocator-api2@0.2.21
+	android_system_properties@0.1.6
+	anstream@1.0.0
+	anstyle@1.0.14
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anyhow@1.0.104
+	async-trait@0.1.92
+	atomic-waker@1.1.2
+	autocfg@1.5.1
+	base64@0.22.1
+	base64@0.23.1
+	bitflags@2.13.2
+	block-buffer@0.10.4
+	bstr@1.13.1
+	bumpalo@3.20.3
+	bytes@1.12.1
+	cassowary@0.3.0
+	castaway@0.2.4
+	cc@1.11.1
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	chacha20@0.10.2
+	chrono@0.4.45
+	clap@4.6.7
+	clap_builder@4.6.7
+	clap_derive@4.6.7
+	clap_lex@1.1.1
+	colorchoice@1.0.5
+	compact_str@0.8.2
+	core-foundation-sys@0.8.7
+	cpufeatures@0.2.17
+	cpufeatures@0.3.1
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-utils@0.8.23
+	crossterm@0.28.1
+	crossterm_winapi@0.9.1
+	crypto-common@0.1.7
+	darling@0.24.1
+	darling_core@0.24.1
+	darling_macro@0.24.1
+	digest@0.10.7
+	dirs@5.0.1
+	dirs-sys@0.4.1
+	displaydoc@0.2.7
+	either@1.19.0
+	equivalent@1.0.3
+	errno@0.3.14
+	fastrand@2.5.0
+	find-msvc-tools@0.1.15
+	foldhash@0.1.5
+	form_urlencoded@1.2.2
+	futures@0.3.34
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-executor@0.3.34
+	futures-io@0.3.34
+	futures-macro@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	generic-array@0.14.7
+	getrandom@0.2.17
+	getrandom@0.4.3
+	glob@0.3.4
+	globset@0.4.21
+	hashbrown@0.15.5
+	hashbrown@0.17.1
+	heck@0.5.0
+	http@1.5.0
+	http-body@1.1.0
+	http-body-util@0.1.5
+	httparse@1.10.1
+	hyper@1.12.0
+	hyper-rustls@0.27.10
+	hyper-util@0.1.21
+	iana-time-zone@0.1.65
+	iana-time-zone-haiku@0.1.2
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
+	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.2
+	ignore@0.4.34
+	indexmap@2.14.2
+	indoc@2.0.8
+	instability@0.3.14
+	ipnet@2.12.2
+	is_terminal_polyfill@1.70.2
+	itertools@0.13.0
+	itoa@1.0.19
+	js-sys@0.3.107
+	libc@0.2.191
+	libredox@0.1.25
+	linux-raw-sys@0.4.15
+	linux-raw-sys@0.12.1
+	litemap@0.8.3
+	lock_api@0.4.14
+	log@0.4.35
+	lru@0.12.5
+	lru-slab@0.1.3
+	memchr@2.8.3
+	mio@1.2.4
+	num-traits@0.2.19
+	once_cell@1.21.4
+	once_cell_polyfill@1.70.2
+	option-ext@0.2.0
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	paste@1.0.15
+	percent-encoding@2.3.2
+	pin-project-lite@0.2.17
+	potential_utf@0.1.6
+	ppv-lite86@0.2.21
+	proc-macro2@1.0.107
+	quinn@0.11.12
+	quinn-proto@0.11.19
+	quinn-udp@0.5.16
+	quote@1.0.47
+	r-efi@6.0.0
+	rand@0.8.8
+	rand@0.10.3
+	rand_chacha@0.3.1
+	rand_core@0.6.4
+	rand_core@0.10.1
+	rand_pcg@0.10.2
+	ratatui@0.29.0
+	redox_syscall@0.5.18
+	redox_users@0.4.6
+	regex@1.13.1
+	regex-automata@0.4.18
+	regex-syntax@0.8.11
+	reqwest@0.12.28
+	ring@0.17.14
+	rustc-hash@2.1.3
+	rustix@0.38.44
+	rustix@1.1.6
+	rustls@0.23.46
+	rustls-pki-types@1.16.0
+	rustls-webpki@0.103.16
+	rustversion@1.0.23
+	ryu@1.0.23
+	same-file@1.0.6
+	scopeguard@1.2.0
+	serde@1.0.229
+	serde_core@1.0.229
+	serde_derive@1.0.229
+	serde_json@1.0.154
+	serde_spanned@0.6.9
+	serde_urlencoded@0.7.1
+	sha2@0.10.9
+	shlex@2.0.1
+	signal-hook@0.3.18
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	slab@0.4.12
+	smallvec@1.16.5
+	socket2@0.6.5
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	strsim@0.11.1
+	strum@0.26.3
+	strum_macros@0.26.4
+	subtle@2.6.1
+	syn@2.0.119
+	syn@3.0.10
+	sync_wrapper@1.0.2
+	synstructure@0.14.0
+	tempfile@3.27.0
+	thiserror@1.0.69
+	thiserror@2.0.21
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.21
+	tinystr@0.8.5
+	tinyvec@1.13.3
+	tokio@1.54.1
+	tokio-macros@2.7.2
+	tokio-rustls@0.26.6
+	tokio-stream@0.1.19
+	tokio-test@0.4.6
+	tokio-util@0.7.20
+	toml@0.8.23
+	toml_datetime@0.6.11
+	toml_edit@0.22.27
+	toml_write@0.1.2
+	tower@0.5.3
+	tower-http@0.6.11
+	tower-layer@0.3.3
+	tower-service@0.3.3
+	tracing@0.1.44
+	tracing-core@0.1.36
+	try-lock@0.2.5
+	typenum@1.20.1
+	unicode-ident@1.0.27
+	unicode-segmentation@1.13.3
+	unicode-truncate@1.1.0
+	unicode-width@0.1.14
+	unicode-width@0.2.0
+	untrusted@0.9.0
+	url@2.5.8
+	utf8_iter@1.1.0
+	utf8parse@0.2.2
+	utf_types@1.0.0
+	uuid@1.29.2
+	version_check@0.9.5
+	walkdir@2.5.0
+	want@0.3.2
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasm-bindgen@0.2.130
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-streams@0.4.2
+	web-sys@0.3.107
+	web-time@1.1.0
+	webpki-roots@1.0.12
+	winapi@0.3.9
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	windows-core@0.62.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.2.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.48.0
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.61.2
+	windows-targets@0.48.5
+	windows-targets@0.52.6
+	windows_aarch64_gnullvm@0.48.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.48.5
+	windows_aarch64_msvc@0.52.6
+	windows_i686_gnu@0.48.5
+	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6
+	windows_i686_msvc@0.48.5
+	windows_i686_msvc@0.52.6
+	windows_x86_64_gnu@0.48.5
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.48.5
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_msvc@0.48.5
+	windows_x86_64_msvc@0.52.6
+	winnow@0.7.15
+	writeable@0.6.4
+	yoke@0.8.4
+	yoke-derive@0.8.4
+	zerocopy@0.8.63
+	zerocopy-derive@0.8.63
+	zerofrom@0.1.8
+	zerofrom-derive@0.1.8
+	zeroize@1.9.1
+	zerotrie@0.2.5
+	zerovec@0.11.9
+	zerovec-derive@0.11.7
+	zmij@1.0.23
+"
+
+inherit cargo
+
+DESCRIPTION="Rust terminal coding agent with GLM and ChatGPT providers"
+HOMEPAGE="https://github.com/Es00bac/QindaGentoo"
+SRC_URI="${P}.tar.gz ${CARGO_CRATE_URIS//https:/fetch+https:}"
+LICENSE="MIT Apache-2.0 BSD-2 BSD Boost-1.0 ISC MPL-2.0 Unicode-3.0 ZLIB"
+SLOT="0"
+KEYWORDS="~amd64"
+IUSE="test"
+RESTRICT="fetch mirror !test? ( test )"
+
+RDEPEND="
+	app-shells/bash
+	dev-vcs/git
+	net-misc/curl
+	sys-apps/ripgrep
+"
+BDEPEND="test? ( net-libs/nodejs )"
+
+pkg_nofetch() {
+	einfo "Obtain ${P}.tar.gz from qinda's verified distfile cache."
+	einfo "Create it from the Claudex repository with this command."
+	einfo "git archive --format=tar.gz --prefix=${P}/ v${PV} > ${P}.tar.gz"
+}
+
+src_compile() {
+	cargo_src_compile --workspace
+}
+
+src_test() {
+	cargo_src_test --workspace
+}
+
+src_install() {
+	cargo_src_install --path crates/claudex-cli
+	einstalldocs
+}
