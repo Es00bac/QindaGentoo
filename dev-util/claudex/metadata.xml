@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription lang="en">Rust terminal coding agent with ChatGPT subscription login, API-key providers, MCP tools and event-sourced sessions.</longdescription>
+	<upstream>
+		<remote-id type="github">Es00bac/QindaGentoo</remote-id>
+	</upstream>
+</pkgmetadata>
