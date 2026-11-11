@@ -105,3 +105,9 @@ The Gentoo legacy-Bluetooth patch is rebased for the 7.4 conversion of
 `hci_conn.flags` from a scalar to a bitmap array; its bit-operation argument
 uses `conn->flags` instead of `&conn->flags`. The compatibility behavior is
 unchanged. The other eight distribution patches apply unchanged.
+
+The 7.4 RC replaces the old Binder configuration with Rust Binder, and folds
+Kysona support into HID_PULSAR. The laptop fragment preserves these features
+under their new names. Optional USE=rust declares the matching Rust sources,
+Clang and bindgen build dependencies; it is enabled for qinda-top. Removed
+upstream internal symbols are not forced back into the configuration.

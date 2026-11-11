@@ -33,13 +33,18 @@ SRC_URI+="
 S=${WORKDIR}/linux-${UPSTREAM_COMMIT}
 
 KEYWORDS="~amd64"
-IUSE="debug hardened"
+IUSE="debug hardened rust"
 REQUIRED_USE="
 	hppa? ( savedconfig )
 	mips? ( savedconfig )
 "
 
 BDEPEND="
+	rust? (
+		>=dev-util/bindgen-0.72.1
+		|| ( >=dev-lang/rust-bin-1.90.0[rust-src] >=dev-lang/rust-1.90.0[rust-src] )
+		llvm-core/clang
+	)
 	debug? ( dev-util/pahole )
 	verify-sig? ( >=sec-keys/openpgp-keys-kernel-20250702 )
 "
@@ -186,5 +191,9 @@ src_prepare() {
 		"${dist_conf_path}/zboot.config"
 	)
 
+	if use rust; then
+		echo 'CONFIG_RUST=y' > "${T}/rust.config" || die
+		merge_configs+=( "${T}/rust.config" )
+	fi
 	kernel-build_merge_configs "${merge_configs[@]}"
 }
