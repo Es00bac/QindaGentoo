@@ -60,7 +60,9 @@
 # published to the QindaQt global menu (no opt-out; fail-closed in-window
 # bar); apps that publish their own desktop menu (QindaOffice, AppShell)
 # keep it. Same ABI as r19 (SLOT 0/18). 281/281 tests; live-session checked.
-=dev-libs/qindatk-0.1.0-r21
+# 2026-11-11: r22 (7109c8a9, D-362): typed service bindings and read-only
+# semantic queries for harness-independent Books CLI/MCP control.
+=dev-libs/qindatk-0.1.0-r22
 # 2026-11-05: QindaOffice a22a182, completed in-flight Calc parity components.
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 =gui-apps/qindaoffice-0.1.0_p20261105
