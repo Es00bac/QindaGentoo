@@ -6,6 +6,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | --- | --- |
 | `media-gfx/qindaanime-studio` | `QindaAnimeStudio` (native pose, face, reference and layered animation studio) |
 | `games-action/afterbliss` | `Games/SomeQindaWorld` (native CyberPengu / Ducké adventure) |
+| `games-action/nx2navi-local-bin` | `Switch2/OcarinaOfTime26/NX2navi` (optional private native build; local game distfiles, compute mesh fallback and DualSense prompts) |
 | `gui-wm/qindaqt-desktop` | `container-wm` |
 | `gui-apps/qindaqt-apps`, `gui-apps/qindaqt-system-monitor`, `gui-apps/qindaqt-removable-media`, `gui-apps/qindaqt-windows-runner` | `container-wm` |
 | `gui-apps/qindaoffice` | `QindaOffice` |

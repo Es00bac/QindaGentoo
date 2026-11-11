@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <upstream><remote-id type="github">tangerineturtle1/NX2navi</remote-id></upstream>
+  <longdescription lang="en">Private native Linux build prepared from the user's own game files, with compute mesh rendering and DualSense prompts. The game distfiles remain local.</longdescription>
+</pkgmetadata>

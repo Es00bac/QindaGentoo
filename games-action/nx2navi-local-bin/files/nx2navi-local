@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euo pipefail
+
+game=/opt/nx2navi-local
+state=${XDG_DATA_HOME:-"$HOME/.local/share"}/nx2navi
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/nx2navi
+config=${XDG_CONFIG_HOME:-"$HOME/.config"}/nx2navi
+mkdir -p "$state/profile" "$state/mods" "$cache/shader-cache" "$cache/mesa-cache" "$config"
+if [[ ! -e "$config/nx2navi.ini" ]]; then
+    cp /etc/nx2navi-local/nx2navi.ini "$config/nx2navi.ini"
+fi
+
+# Immutable translations come from the package. Newly encountered variants and
+# replacement cache packs remain writable per user.
+if [[ -f "$game/shader-cache/shader-cache.pack" && ! -e "$cache/shader-cache/shader-cache.pack" ]]; then
+    ln -s "$game/shader-cache/shader-cache.pack" "$cache/shader-cache/shader-cache.pack"
+fi
+for seed in shader-prepared.bin shader-answers.bin pipeline-cache.bin pipeline-keys.bin compute-used.bin; do
+    if [[ -f "$game/$seed" && ! -e "$cache/$seed" ]]; then
+        cp "$game/$seed" "$cache/$seed"
+    fi
+done
+standins='Damaged file stand-ins'
+if [[ -d "$game/mods/$standins" && ! -e "$state/mods/$standins" ]]; then
+    cp -a "$game/mods/$standins" "$state/mods/"
+fi
+export NX2NAVI_INI="$config/nx2navi.ini"
+export NX2NAVI_PROFILE_DIR="$state/profile"
+export NX2NAVI_MODS_DIR="$state/mods"
+export NX2NAVI_SHADER_CACHE="$cache/shader-cache"
+export NX2NAVI_PIPELINE_CACHE="$cache/pipeline-cache.bin"
+export NX2NAVI_XLATE="$game/nx2navi_xlate"
+export MESA_SHADER_CACHE_DIR="$cache/mesa-cache"
+cd "$state"
+ulimit -s 16384
+if [[ -f "$state/nx2navi.log" ]]; then
+    mv -f "$state/nx2navi.log" "$state/nx2navi.previous.log"
+fi
+exec "$game/ocarina" "$@" 2>"$state/nx2navi.log"

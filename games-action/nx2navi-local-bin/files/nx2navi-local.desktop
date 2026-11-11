@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ocarina of Time
+Comment=Native Linux build with DualSense controls
+Exec=nx2navi-local
+Icon=nx2navi-local
+Terminal=false
+Categories=Game;AdventureGame;
