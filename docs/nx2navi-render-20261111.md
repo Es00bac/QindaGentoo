@@ -29,3 +29,13 @@ payload; it does not contact, install on or launch a phone.
 These packages are optional. No desktop delivery catalog or profile package
 set changes. Earlier recipes and immutable archives are preserved. No model
 worker or external review was started.
+
+## Controller font follow-up
+
+Linux revision 1 overlays the immutable base kit with
+`nx2navi-prompt-fix-20261111.tar.zst`, generated from prompt-tool source
+`27f133e` with packaging `ee3c7ce`. Transparent monochrome artwork keeps the
+letters inside outlined buttons; filled artwork retains its negative lettering.
+Three regression groups cover Xbox face letters, PlayStation shoulder labels
+and filled-button lettering. The actual phone now shows the Xbox B label.
+The compiled Linux runtime and game image are unchanged by this revision.
