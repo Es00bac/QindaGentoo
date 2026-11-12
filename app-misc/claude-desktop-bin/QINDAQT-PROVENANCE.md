@@ -31,3 +31,16 @@ reported as an acyclic graph or installed/runtime acceptance. Signed image,
 Desktop provider registration, ownership/file-collision transition and physical
 application smoke remain manager gates. No keyring migration, daemon stopping,
 world edits or host installation occurs in source preparation.
+
+## 5.11492.0 (2026-11-12)
+
+Copied from 1.49585.0-r1; launcher, Cowork and qindaqt provider selection unchanged.
+Vendor archive `claude-desktop_5.11492.0_amd64.deb`: 183398108 bytes, SHA256
+`9c5cf5d4c8b2356779a3dde7dedfe1c301a7223971597198213d815fe8ccfa55`, matching the
+apt `Packages` index whose hash is listed in `InRelease` with a good signature from
+`31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE` (key from downloads.claude.ai/claude-desktop/key.asc).
+New Debian Depends: libpipewire-0.3-0 (media-video/pipewire). New Recommends:
+bubblewrap, socat, openssh-client, mapped to RDEPEND like the other Recommends.
+The postinst now registers `resources/linux-mime/com.anthropic.Claude.xml`
+(application/vnd.anthropic.mcpb, .skill), installed under /usr/share/mime/packages;
+its conditional `ccd` link is mirrored (this payload ships no `resources/bin/ccd`).
