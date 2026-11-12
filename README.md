@@ -7,7 +7,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `media-gfx/qindaanime-studio` | `QindaAnimeStudio` (native pose, face, reference and layered animation studio) |
 | `games-action/afterbliss` | `Games/SomeQindaWorld` (native CyberPengu / Ducké adventure) |
 | `games-action/nx2navi-local-bin` | `Switch2/OcarinaOfTime26/NX2navi` (optional private native build; local game distfiles, compute mesh fallback and DualSense prompts) |
-| `games-util/nx2navi-android`, `games-util/nx2navi-save-sync` | `Switch2/OcarinaOfTime26/NX2navi` (optional private Android candidate and authenticated Tailscale save exchange; phone game-start verification pending) |
+| `games-util/nx2navi-android`, `games-util/nx2navi-save-sync` | `Switch2/OcarinaOfTime26/NX2navi` (optional private Android candidate and authenticated Tailscale save exchange; landscape title verified, phone scene loading still exceeds memory) |
 | `gui-wm/qindaqt-desktop` | `container-wm` |
 | `gui-apps/qindaqt-apps`, `gui-apps/qindaqt-system-monitor`, `gui-apps/qindaqt-removable-media`, `gui-apps/qindaqt-windows-runner` | `container-wm` |
 | `gui-apps/qindaoffice` | `QindaOffice` |
