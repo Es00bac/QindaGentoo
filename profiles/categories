@@ -5,6 +5,7 @@ app-emulation
 app-misc
 app-office
 app-portage
+dev-embedded
 dev-lang
 dev-libs
 dev-python
