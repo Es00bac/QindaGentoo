@@ -1245,3 +1245,25 @@ the source above, all 95 package files pass `qcheck`, and the actual installed
 Calc executable passes isolated offscreen default-access, read-only and
 editing/recalculation/Undo process checks. The bundled license files are
 owned by the package. No live application window was launched or restarted.
+
+
+## Office 2026-11-11 Books agent and accountant delivery
+
+`gui-apps/qindaoffice-0.1.0_p20261111` pins QindaOffice
+`c3bfcbf10edfd81801eb633dcb964d6867dba5a4`. QindaBooks exposes all 184 current public Books/payroll
+service operations and fifteen company/navigation/output operations through
+QindaTK's CLI, MCP and local JSON-RPC. People use the same services through
+accountant centers, customer/vendor transaction histories and credit/refund
+workflows. Agents use explicit window grants, typed queries, revision checks,
+native accounting validation and retry receipts. The dependency floor is
+QindaTK r22/7109c8a9 (D-362), which is installed and tested on qinda.
+
+This is control of the current implementation. Complete QuickBooks
+Enterprise/Accountant and Online Advanced feature parity remains required and
+unfinished; the source's `docs/plans/books-parity.md` records the gaps.
+The immutable archive vendors QXlsx and installs the interface documentation.
+Historical recipes and archives remain unchanged. The build inherits the
+configured system limits and installation does not restart live applications.
+
+Qualification and installed acceptance are recorded in
+[the delivery notes](docs/qindaoffice-books-agent-delivery.md).
