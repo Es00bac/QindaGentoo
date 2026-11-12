@@ -41,6 +41,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `sci-ml/qinda-llm-server` | `QindaLLM` (LLM Server mode, qinda only) |
 | `gui-apps/qindallamawatch` | `QindaLlamaWatch` (desktop monitor for a remote llama.cpp server; counterpart of `qinda-llm-top`) |
 | `gui-apps/qindafirewall` | `QindaFirewall` (firewall settings and break-in alerts in plain English; pkexec helper over ufw or its own nftables table) |
+| `net-wireless/qindasdr` | `QindaSDR` (native QindaTK aircraft telemetry, spectrum and waterfall from a local RTL-SDR receiver) |
 | `gui-apps/qindaborders` | `QindaBorders` (share one keyboard and mouse between QindaQt machines over Tailscale; InputCapture portal + uinput; Borders panel applet over D-Bus) |
 | `gui-apps/qindatrellis` | `QindaTrellis` (native image-to-3D client for the desktop's TRELLIS.2 runtime, with all controls and live hardware warnings) |
 | `app-portage/qindaportage` | `LocalAiPortage` (QindaPortage: Portage manager with a local LLM, dependency graph, impact previews, qinda-local overlay for URL installs) |

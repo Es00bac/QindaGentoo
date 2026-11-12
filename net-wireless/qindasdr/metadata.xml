@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <!-- maintainer-needed -->
+  <longdescription>
+    Native Qt Quick and QindaTK application for local RTL-SDR reception.
+    Decodes aircraft broadcasts through dump1090 and visualizes live IQ
+    spectra and waterfalls through rtl_sdr. No network receiver is exposed.
+  </longdescription>
+</pkgmetadata>

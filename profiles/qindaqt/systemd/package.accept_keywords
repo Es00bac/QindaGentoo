@@ -176,3 +176,6 @@ games-action/nx2navi-local-bin ~amd64
 
 # Optional personal Android payload and resumable installer; no default installation.
 games-util/nx2navi-android ~amd64
+
+# Optional local RTL-SDR aircraft and spectrum observatory; no service activation.
+net-wireless/qindasdr ~amd64
