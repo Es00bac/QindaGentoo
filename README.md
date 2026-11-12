@@ -1267,3 +1267,9 @@ configured system limits and installation does not restart live applications.
 
 Qualification and installed acceptance are recorded in
 [the delivery notes](docs/qindaoffice-books-agent-delivery.md).
+
+Installed and verified on qinda on 2026-11-11: the full Portage build/merge
+completed with inherited build limits, all 141 owned files pass `qcheck`, and
+the installed Books/agent clients pass the 199-operation discovery,
+invoice/payment/retry, PDF, Read/MCP and default-disconnection checks in an
+isolated offscreen session. Running user applications were preserved.

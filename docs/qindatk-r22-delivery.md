@@ -13,3 +13,8 @@ write receipt replay, revocation, stale revisions, argument validation,
 routing. No live desktop window or model worker was launched. Existing recipes
 and archive rows are retained. QindaBooks app acceptance is tracked in its own
 repository; this package does not claim QuickBooks feature parity.
+
+Installed on qinda through Portage on 2026-11-11 with the system's inherited
+build configuration. The VDB pins the full source above at subslot 0/18;
+`qcheck dev-libs/qindatk` verifies all 743 owned files. The verified immutable
+archive is published on qinda. No live application was restarted.
