@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="project">
-		<email>dist-kernel@gentoo.org</email>
-		<name>Distribution Kernel Project</name>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
 	</maintainer>
-	<use>
-		<flag name="hardened">
-			Use selection of hardening options recommended by Kernel Self
-			Protection Project
-		</flag>
-		<flag name="initramfs">
-			Build initramfs along with the kernel.
-		</flag>
-	</use>
+	<longdescription>
+		Hardware and hotplug configuration requirements for the Lenovo
+		IdeaPad Slim 3 15ABR8 (82XM), installed as a distribution-kernel
+		configuration fragment on qinda-top.
+	</longdescription>
 </pkgmetadata>
