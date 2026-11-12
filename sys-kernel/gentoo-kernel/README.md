@@ -111,3 +111,9 @@ Kysona support into HID_PULSAR. The laptop fragment preserves these features
 under their new names. Optional USE=rust declares the matching Rust sources,
 Clang and bindgen build dependencies; it is enabled for qinda-top. Removed
 upstream internal symbols are not forced back into the configuration.
+
+The installed virtual is `virtual/dist-kernel-7.4.0_rc2-r1`, mapping to the
+source package `gentoo-kernel-7.4_rc2`. The explicit `.0` is required because
+linux-mod-r1 checks the full x.y.z prefix when validating external modules.
+It matches the actual kernel release `7.4.0-rc2-gentoo-dist` and keeps automatic
+external-module dependency tracking consistent without rebuilding the kernel.
