@@ -8,6 +8,8 @@
   <longdescription>
     Native Qt Quick and QindaTK application for local RTL-SDR reception.
     Decodes aircraft broadcasts through dump1090 and visualizes live IQ
-    spectra and waterfalls through rtl_sdr. No network receiver is exposed.
+    spectra and waterfalls through rtl_sdr. Bluetooth Remote ID advertisements
+    are decoded through BlueZ and retained in a searchable local SQLite log.
+    No network receiver is exposed.
   </longdescription>
 </pkgmetadata>
