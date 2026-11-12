@@ -179,3 +179,4 @@ games-util/nx2navi-android ~amd64
 
 # Optional local RTL-SDR aircraft and spectrum observatory; no service activation.
 net-wireless/qindasdr ~amd64
+net-wireless/rtl_433 ~amd64
