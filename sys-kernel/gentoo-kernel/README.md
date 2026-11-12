@@ -98,8 +98,7 @@ object-filtered fetch of the signed upstream tag.
 Install `sys-kernel/qinda-top-kernel-config` before the laptop build to pin
 its hardware and hotplug requirements without reducing broad distribution
 support. The existing eclasses provide initramfs generation, external-module
-rebuilds and kernel-install boot hooks. Build and installation verification
-will be recorded here when complete.
+rebuilds and kernel-install boot hooks. Installation verification is recorded below.
 
 The Gentoo legacy-Bluetooth patch is rebased for the 7.4 conversion of
 `hci_conn.flags` from a scalar to a bitmap array; its bit-operation argument
@@ -117,3 +116,33 @@ source package `gentoo-kernel-7.4_rc2`. The explicit `.0` is required because
 linux-mod-r1 checks the full x.y.z prefix when validating external modules.
 It matches the actual kernel release `7.4.0-rc2-gentoo-dist` and keeps automatic
 external-module dependency tracking consistent without rebuilding the kernel.
+
+## qinda-top installation, 2026-11-11
+
+The source build, all 5,103 kernel modules, and Gentoo's QEMU boot smoke test
+passed. Installed packages are `gentoo-kernel-7.4_rc2`,
+`virtual/dist-kernel-7.4.0_rc2-r1`, `qinda-top-kernel-config-1.0.0-r1`, and
+`v4l2loopback-0.15.4` rebuilt for `7.4.0-rc2-gentoo-dist`. The external module's
+version metadata and dependency subslot match; the version-tracking warning
+is resolved. Matching Rust 1.97.1 standard-library sources and bindgen 0.73.2
+are installed through Portage for the RC's Rust drivers.
+
+Final checks passed for all 142 pinned configuration requirements, all 136
+previously resolvable device aliases, every one of the 172 previously loaded
+modules, and all 5,103 expected kernel module files. Device-alias changes only
+add an AMD audio provider; no previous provider was lost. The SEMICO keyboard's
+USB and HID aliases resolve to built-in usbhid and hid_generic. All 16 firmware
+files observed in use by the laptop and connected hardware are present.
+
+The installed kernel image and EFI image match the built image's SHA-256:
+`c9e0aaecad8aaa70fc43d59132807013d39c0bc6f7565c37f80eeec8b6e4e3c9`.
+Both Qinda and systemd-boot default to the new kernel and retain 7.3.1 and
+6.18.48 fallbacks. The generated initramfs includes AMD early microcode,
+Barcelo graphics firmware, new-kernel modules, and the existing RTL8852BE
+stability configuration. The i8042 reset command-line workaround is retained.
+
+Verification receipts are saved on qinda-top under
+`~/.local/state/kernel-upgrade-20261111/`. Native boot adoption is pending:
+the running kernel remains 7.3.1 until the user restarts. The keyboard had
+already recovered on 7.3.1 after a user-confirmed 30-second full unplug; that
+recovery is not attributed to this upgrade.
