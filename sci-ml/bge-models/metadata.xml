@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription>
+		The BAAI bge English v1.5 text embedding checkpoints (MIT): passages
+		and questions become vectors, so a project's written record can be
+		searched by meaning. Pinned to Hugging Face revisions and installed under
+		/usr/share/bge/NAME, where the Qind Qompany Origin of Species visual
+		memory (tools/vm_tembed.py) loads them with transformers on the
+		processor, with no network.
+	</longdescription>
+	<use>
+		<flag name="base-en">Install bge-base-en-v1.5 (109M parameters, 438 MB), the default</flag>
+		<flag name="small-en">Install bge-small-en-v1.5 (33M parameters, 133 MB), faster</flag>
+	</use>
+</pkgmetadata>
