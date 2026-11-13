@@ -97,6 +97,10 @@ sys-boot/qinda-boot ~amd64
 # ::gentoo keeps in testing.
 sci-ml/laya ~amd64
 sci-ml/laya-models ~amd64
+
+# SigLIP 2 checkpoints (sci-ml/siglip2-models): the picture-and-words embedding model of the Origin of Species visual
+# memory (QQ_SP tools/seen_before.py); weights only, installed under /usr/share/siglip2.
+sci-ml/siglip2-models ~amd64
 sci-ml/transformers ~amd64
 sci-ml/pytorch ~amd64
 sci-ml/safetensors ~amd64

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription>
+		The SigLIP 2 checkpoints (Google, Apache-2.0): one model that turns a
+		picture or a sentence into a vector in the same space, so pictures can be
+		searched by words or by another picture. Pinned to a Hugging Face
+		revision and installed under /usr/share/siglip2/NAME, where the Qind
+		Qompany Origin of Species visual memory (tools/vm_embed.py) loads them
+		with transformers on the processor, with no network.
+	</longdescription>
+	<use>
+		<flag name="base-224">Install siglip2-base-patch16-224 (375M parameters, 1.5 GB), the default</flag>
+	</use>
+</pkgmetadata>
