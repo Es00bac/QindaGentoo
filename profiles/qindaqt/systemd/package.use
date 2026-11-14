@@ -60,3 +60,6 @@ virtual/notification-daemon qindaqt
 # otherwise non-KDE desktops still fall back to the activatable KWallet daemon.
 dev-libs/qtkeychain keyring
 x11-misc/sddm qindaqt
+# Origin of Species level tools (Games/QQ_SP tools/solid): the solid-modeling language drives
+# the Manifold kernel from Python (manifold3d); the same kernel OpenSCAD uses.
+sci-mathematics/manifold python
