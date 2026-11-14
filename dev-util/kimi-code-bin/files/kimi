@@ -1,0 +1,11 @@
+#!/bin/sh
+# Portage owns the executable; upgrades go through emerge.
+export KIMI_CODE_NO_AUTO_UPDATE=1
+export KIMI_CLI_NO_AUTO_UPDATE=1
+# The global-region telemetry endpoint (telemetry-logs.kimi.ai) is NXDOMAIN,
+# and the shutdown flush then never settles: the event loop drains during
+# teardown and the process exits 0 silently, killing the /web foreground
+# server handoff (and the exit banner) before it starts. Default telemetry
+# off; an explicit user setting still wins.
+export KIMI_DISABLE_TELEMETRY="${KIMI_DISABLE_TELEMETRY:-1}"
+exec /opt/kimi-code/kimi "$@"

@@ -453,6 +453,32 @@ The October 20 Codex update adds official stable release 0.163.0 with the same
 standalone musl bundle layout. Update it independently with
 `qinda-sync packages '=dev-util/codex-bin-0.163.0'`.
 
+#### November 14 coding-tool updates
+
+The shared overlay packages the current stable releases on both hosts:
+Codex **0.169.0**, Claude Code **2.1.325**, Kimi Code **2.6.2**, OpenCode
+**1.19.5**, the co-installable OpenCode 2 **2.3.0**, and ZCode **3.18.2**.
+The existing `opencode` and `opencode2` commands retain their separate release
+series. Kimi Code and ZCode now have shared `qindaqt` recipes rather than
+machine-local recipes. Kimi retains the Portage-owned launchers, disabled
+self-updates, and telemetry shutdown workaround. These additions are optional;
+they do not enter the desktop's default package set or shared delivery.
+
+Codex and Claude payloads are checked against their official release manifests;
+Kimi and OpenCode archives against GitHub release SHA256 digests; ZCode's RPM
+against the SHA512 and size in its official Linux `latest.yml`. Portage Manifests
+pin every downloaded payload, with earlier recipes and checksums preserved.
+All six packages can be selected explicitly:
+
+```sh
+sudo emerge --oneshot '=dev-util/codex-bin-0.169.0::qindaqt' \
+  '=dev-util/claude-code-2.1.325::qindaqt' \
+  '=dev-util/kimi-code-bin-2.6.2::qindaqt' \
+  '=dev-util/opencode-bin-1.19.5::qindaqt' \
+  '=dev-util/opencode2-bin-2.3.0::qindaqt' \
+  '=dev-util/zcode-3.18.2::qindaqt'
+```
+
 #### AI CLI release updates
 
 The November 2 update packages Codex **0.166.0** and Claude Code **2.1.316**

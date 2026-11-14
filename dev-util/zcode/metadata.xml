@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <!-- maintainer-needed -->
+  <longdescription lang="en">Official ZCode Linux RPM repackaged for Portage; no vendor installer or RPM scriptlets are run.</longdescription>
+</pkgmetadata>
