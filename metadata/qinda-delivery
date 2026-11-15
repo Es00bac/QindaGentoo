@@ -49,7 +49,10 @@
 =gui-wm/qindaqt-kwin-6.6.6_p1-r7
 # 2026-11-10: exact terminal viewport and cached/batched row rendering (a431eb6).
 # Existing interaction/accessibility repairs retained; engine parity remains open.
-=gui-apps/qqterm-0.3.2
+# 2026-11-15: qqterm 0.4.0 (215554e) hosts agent CLIs: negotiated keys, safe
+# paste, program clipboard, attention and status, seamless box drawing; also
+# the first package of the selection and command-assistant work. Needs qindatk r23.
+=gui-apps/qqterm-0.4.0
 =media-video/qqmpv-0.1.0_p20260920
 # 2026-10-10: coordinated QindaTK r18 (Office controls and mail adapters)
 # with the rebuilt Office integration. The r17 Scroll focus-reveal repair
@@ -62,7 +65,9 @@
 # keep it. Same ABI as r19 (SLOT 0/18). 281/281 tests; live-session checked.
 # 2026-11-11: r22 (7109c8a9, D-362): typed service bindings and read-only
 # semantic queries for harness-independent Books CLI/MCP control.
-=dev-libs/qindatk-0.1.0-r22
+# 2026-11-15: r23 (5b6dbe5b, D-363): TerminalSession answers the terminal
+# protocols agent CLIs negotiate and hangs up before killing. Same ABI (0/18).
+=dev-libs/qindatk-0.1.0-r23
 # 2026-11-05: QindaOffice a22a182, completed in-flight Calc parity components.
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,

@@ -1212,6 +1212,32 @@ activation-helper install stanza. `pkgcheck` exits 0 with inherited exact-6.6.6
 LayerShellQt/KWayland availability and cross-profile solvability findings; this
 revision does not change those dependency expressions.
 
+## QQ_Term 0.4.0 and QindaTK r23 — agent CLIs
+
+`gui-apps/qqterm-0.4.0` pins QindaQt_Apps `215554e`; `dev-libs/qindatk-0.1.0-r23`
+pins QindaTK `5b6dbe5b` (D-363) and keeps ABI subslot 18, so other toolkit
+consumers need no rebuild. Together they let Claude Code, Codex, Kimi Code
+and OpenCode use what they negotiate with a terminal: the kitty keyboard
+protocol (Shift+Enter adds a line), synchronized output, bracketed-paste-aware
+paste review, clipboard writes, attention and status requests, faint text,
+and box-drawing characters that join without seams. Closing a terminal hangs
+up its program before killing it. 0.4.0 is also the first package of the
+selection and command-assistant work, so the recipe now requires Qt Network
+with TLS.
+
+The toolkit passes 172 protocol unit vectors and 61 PTY round trips besides
+its 28 earlier terminal checks; the application passes eight private
+regression groups in ten consecutive runs. An independent review of both
+changes found reply-injection and tokenizer defects that are fixed and
+tested. Each CLI was run from its installed package with offscreen
+rendering. A person at the keyboard on the live desktop has not been part of
+the evidence, and the engine's reflow and logical-copy gaps remain open.
+
+Install both with
+`qinda-sync packages '=dev-libs/qindatk-0.1.0-r23' '=gui-apps/qqterm-0.4.0'`.
+Running terminals and other toolkit applications keep their loaded code;
+`qqterm --new-instance` opens the new executable.
+
 ## QQ_Term 0.3.2 — cursor visibility and responsiveness
 
 `gui-apps/qqterm-0.3.2` pins QindaQt_Apps `a431eb6`. Exact fixed-row
