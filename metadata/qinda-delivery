@@ -38,7 +38,12 @@
 # controller, dictation-shortcut, approval and self-recovery fixes; ADR-0442,
 # 0428, 0446, 0445). Gabbee r9 re-creates its shortcut Session; QindaBorders
 # p20261105 no longer exposes a joystick node. Both hosts adopt at next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r49
+# 2026-11-15: desktop r55 is one build of package/qind-qompany-r55 (fd7933223): hub main with
+# the Qind Qompany option set (ADR-0455) joined with the controller picture mapper qinda ran as
+# the host-local r54. Both hosts installed it on 2026-11-15 (qinda from source, qinda-top from the
+# signed binary) and adopt it at the next login. It needs qindaqt-kwin r8, which both hosts have
+# run since r51, so the fork pin below moves with it; r49 with r7 was two revisions stale.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r55
 =app-accessibility/gabbee-0.1.0_p20261002-r9
 =gui-apps/qindaborders-0.1.0_p20261105
 =gui-apps/qindalink-0.1.0_pre20261102
@@ -46,7 +51,7 @@
 =media-gfx/qindaanime-studio-0.1.0_p20261105
 =virtual/notification-daemon-0-r1
 =x11-misc/qindaqt-xdg-menu-1.0.0
-=gui-wm/qindaqt-kwin-6.6.6_p1-r7
+=gui-wm/qindaqt-kwin-6.6.6_p1-r8
 # 2026-11-10: exact terminal viewport and cached/batched row rendering (a431eb6).
 # Existing interaction/accessibility repairs retained; engine parity remains open.
 # 2026-11-15: qqterm 0.4.0 (215554e) hosts agent CLIs: negotiated keys, safe
