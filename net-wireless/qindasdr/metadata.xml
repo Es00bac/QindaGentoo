@@ -6,10 +6,15 @@
     <remote-id type="github">Es00bac/QindaGentoo</remote-id>
   </upstream>
   <longdescription>
-    Native Qt Quick and QindaTK application for local RTL-SDR reception.
-    Decodes aircraft broadcasts through dump1090 and visualizes live IQ
-    spectra and waterfalls through rtl_sdr. Bluetooth Remote ID advertisements
-    are decoded through BlueZ and retained in a searchable local SQLite log.
-    No network receiver is exposed.
+    Native Qt Quick and QindaTK radio receiver for an RTL-SDR. Tunes 0.5 to
+    1766 MHz live through its own qindasdr-rtl helper, demodulates FM, narrow
+    FM, AM, sideband and CW to audio, decodes RDS, AX.25/APRS and NOAA SAME,
+    scans, bookmarks and records SigMF I/Q and WAV. Aircraft broadcasts are
+    decoded through dump1090 and device bursts through rtl_433. An optional
+    ESP32-S3 running ESP-SDR adds a 2.4 GHz spectrum and a narrow I/Q stream.
+    Bluetooth Remote ID advertisements are decoded through BlueZ and retained
+    in a searchable local SQLite log. No network receiver is exposed; the
+    optional assistant contacts the Claude API only when the user sends a
+    message and supplies their own key.
   </longdescription>
 </pkgmetadata>
