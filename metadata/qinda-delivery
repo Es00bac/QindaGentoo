@@ -49,7 +49,9 @@
 # the first SLOT="0/1" desktop (ADR-0459). Both hosts installed it on 2026-11-15 (qinda from
 # source, qinda-top from the signed binary) with System Monitor, QindaLink and removable media
 # cut from the same commit, and adopt it at the next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r56
+# 2026-11-16: r57 (container-wm 926fc84c) repairs r56: application tokens publish
+# synchronously, the notification applet imports Tokens, roster members tolerate a null host.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r57
 =app-accessibility/gabbee-0.1.0_p20261002-r9
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
@@ -90,7 +92,8 @@
 # accountant centers; required advanced QuickBooks feature backlog remains open.
 =gui-apps/qindaoffice-0.1.0_p20261111
 # 2026-11-16: container-wm 41e34917: tokens publish synchronously; columns grow with text.
-=gui-apps/qindaqt-system-monitor-0.1.0_pre20261116
+# 2026-11-16: -r1 (container-wm 926fc84c) lays the dashboard out from text units.
+=gui-apps/qindaqt-system-monitor-0.1.0_pre20261116-r1
 =x11-misc/dotool-1.6
 =x11-themes/qinda-seven-1.0.0_p20260928-r2
 =x11-misc/qinda-patrol-0.2.0
