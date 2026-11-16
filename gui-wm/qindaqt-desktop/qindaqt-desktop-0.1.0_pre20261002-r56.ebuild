@@ -125,7 +125,7 @@ RDEPEND="
 "
 PDEPEND=">=media-video/qqmpv-0.1.0_p20260919
 	>=gui-apps/qqterm-0.1.0_p20260920
-	=gui-apps/qindaqt-removable-media-0.1.0_p20260930-r3"
+	>=gui-apps/qindaqt-removable-media-0.1.0_p20261115-r1"
 
 # Plugin and native lock consume the exact co-installable fork ABI.
 DEPEND="${RDEPEND}
@@ -177,4 +177,17 @@ src_configure() {
 src_install() {
 	cmake_src_install
 	dodoc README.md
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+	# AGENT-NOTE: Settings1 is D-Bus activated and survives package merges and
+	# logouts. r56 adds the appearance.density key; a resident service started
+	# before the merge rejects every scope that names it, which costs the
+	# Settings > Appearance page its snapshot until the service restarts.
+	elog "This revision adds a Settings1 key (appearance.density). If a"
+	elog "qindaqt-settings-service from before the upgrade is still running,"
+	elog "stop it once; D-Bus starts the new one on the next request:"
+	elog "  kill -TERM \$(pgrep -f '^/usr/bin/qindaqt-settings-service')"
+	elog "Logging out alone does not restart it."
 }
