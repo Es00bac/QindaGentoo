@@ -78,7 +78,9 @@
 # semantic queries for harness-independent Books CLI/MCP control.
 # 2026-11-15: r23 (5b6dbe5b, D-363): TerminalSession answers the terminal
 # protocols agent CLIs negotiate and hangs up before killing. Same ABI (0/18).
-=dev-libs/qindatk-0.1.0-r23
+# 2026-11-15: r24 (18201532, D-364): the type ramp and families follow the
+# desktop's application font in every QindaTK application. Same ABI (0/18).
+=dev-libs/qindatk-0.1.0-r24
 # 2026-11-05: QindaOffice a22a182, completed in-flight Calc parity components.
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,
