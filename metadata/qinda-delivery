@@ -43,10 +43,16 @@
 # the host-local r54. Both hosts installed it on 2026-11-15 (qinda from source, qinda-top from the
 # signed binary) and adopt it at the next login. It needs qindaqt-kwin r8, which both hosts have
 # run since r51, so the fork pin below moves with it; r49 with r7 was two revisions stale.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r55
+# 2026-11-15 text wave: desktop r56 is one build of package/text-wave-r56 (f2fa8d662): hub main
+# with interface-font chrome and shell text, density and Text and size presets, QST tokens in
+# QindaTK apps and the quick-launch name tab (ADR-0456..0460), joined with the r55 mapper. It is
+# the first SLOT="0/1" desktop (ADR-0459). Both hosts installed it on 2026-11-15 (qinda from
+# source, qinda-top from the signed binary) with System Monitor, QindaLink and removable media
+# cut from the same commit, and adopt it at the next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r56
 =app-accessibility/gabbee-0.1.0_p20261002-r9
 =gui-apps/qindaborders-0.1.0_p20261105
-=gui-apps/qindalink-0.1.0_pre20261102
+=gui-apps/qindalink-0.1.0_pre20261115
 =app-accessibility/qindahear-0.1.0-r1
 =media-gfx/qindaanime-studio-0.1.0_p20261105
 =virtual/notification-daemon-0-r1
@@ -78,7 +84,7 @@
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,
 # accountant centers; required advanced QuickBooks feature backlog remains open.
 =gui-apps/qindaoffice-0.1.0_p20261111
-=gui-apps/qindaqt-system-monitor-0.1.0_pre20260919-r2
+=gui-apps/qindaqt-system-monitor-0.1.0_pre20261115
 =x11-misc/dotool-1.6
 =x11-themes/qinda-seven-1.0.0_p20260928-r2
 =x11-misc/qinda-patrol-0.2.0
@@ -199,7 +205,7 @@
 
 # 2026-09-30: reviewed graphical removable-media handler; compatibility login
 # autostart for the installed desktop, with per-media mount/read-only choices.
-=gui-apps/qindaqt-removable-media-0.1.0_p20260930-r3
+=gui-apps/qindaqt-removable-media-0.1.0_p20261115-r1
 
 # October 4: Office f1f3492b, native imported Password compatibility and owning-window
 # sign-in/error handling. Integrated 12/12 CTests (246 Qt checks), full signed
