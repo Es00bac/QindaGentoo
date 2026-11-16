@@ -172,7 +172,7 @@ RESTRICT="fetch"
 # semantic query SDK requires QindaTK r22 (D-362); ABI remains 0/18.
 # Full Enterprise/Advanced feature parity remains in progress.
 RDEPEND="
-	>=gui-wm/qindaqt-desktop-0.1.0_pre20260907-r1
+	>=gui-wm/qindaqt-desktop-0.1.0_pre20260907-r1:=
 	>=dev-libs/qindatk-0.1.0-r22:0/18
 	>=dev-qt/qtbase-6.11:6=[concurrent,cups,dbus,gui,network,sql,sqlite,ssl,widgets]
 	>=dev-qt/qtdeclarative-6.11:6=

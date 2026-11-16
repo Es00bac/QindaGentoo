@@ -31,7 +31,7 @@ RDEPEND="
 	>=dev-qt/qtdeclarative-6.11:6=
 	=dev-qt/qtwayland-6.11.1-r8:6=[qml]
 	>=dev-qt/qtwebsockets-6.11:6=
-	>=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r13
+	>=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r13:=
 	kde-plasma/kwayland:6
 	sys-apps/bubblewrap
 	sys-apps/dbus

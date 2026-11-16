@@ -54,7 +54,7 @@ COMMON_DEPEND="
 DEPEND="${COMMON_DEPEND}"
 RDEPEND="${COMMON_DEPEND}
 	=sci-ml/opencv-face-liquify-models-20260929
-	gui-wm/qindaqt-desktop
+	gui-wm/qindaqt-desktop:=
 	media-video/ffmpeg
 "
 BDEPEND="virtual/pkgconfig"

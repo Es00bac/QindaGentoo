@@ -18,7 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	>=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r55
+	>=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r55:=
 	>=dev-qt/qtbase-6.11:6=[dbus,gui,network,wayland,widgets]
 	>=dev-qt/qtdeclarative-6.11:6=[widgets]
 	sys-fs/udisks
