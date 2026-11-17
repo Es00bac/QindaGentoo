@@ -29,6 +29,7 @@ BDEPEND="${PYTHON_DEPS}"
 src_compile() { :; }
 
 src_install() {
+	python_domodule "${FILESDIR}/qinda_ai_releases_v2.py"
 	python_newscript "${FILESDIR}/qinda-ai-cli-update-v2.py" qinda-ai-cli-update
 	if use cron; then
 		exeinto /etc/cron.daily

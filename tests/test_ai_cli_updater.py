@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 
 SOURCE = Path(__file__).resolve().parents[1] / "app-portage/qinda-ai-cli-updater/files/qinda-ai-cli-update-v2.py"
+sys.path.insert(0, str(SOURCE.parent))
 SPEC = importlib.util.spec_from_file_location("qinda_ai_update", SOURCE)
 updater = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = updater
