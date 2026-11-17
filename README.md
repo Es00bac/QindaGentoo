@@ -1370,3 +1370,25 @@ folder/name defaults, seat input, exact downloaded bytes, Escape cancellation
 and cleanup. The laptop used binary-only Portage; its running apps/desktop
 were preserved. QindaWeb's separate font-publication repair is still undergoing
 its combined gate and is not included in installed browser r3.
+
+## QindaWeb font and download delivery — 2026-11-17
+
+`www-client/qindaweb-0.4.0_alpha1-r5` pins
+be63a3741cfd6181606ddcff242ca3e65c947666. Its native UI now follows QindaQt
+font families, point size and accessibility text scale; its appearance client
+stops before callback state is destroyed. Native download destinations use
+QindaTK r26, and bookmarks expose tags, fixed-address keywords and JSON export.
+
+Signed r5 is installed on both machines through Portage, with identical
+executables, matching bridge modules and passing package integrity checks.
+Qinda ran native installed-app MCP grant/navigation/replay/revocation and
+normal-quit checks at both scales. The full pre-teardown-fence snapshot passes
+39 routine and 27 Gecko suites; the added teardown regression fails before
+and passes after the fence. The r5 Portage build runs with test enabled.
+The laptop used binary-only installation and retained its running r3 browser;
+close every QindaWeb window and reopen once to load r5.
+
+This is an incremental daily-driver milestone. Native translation/model data,
+actual AdGuard traffic/certificate qualification and interceptor retirement,
+advanced input/frame/upload actions, runtime/ESR work and later native
+qualification remain. The reported reload crash is not claimed fixed.
