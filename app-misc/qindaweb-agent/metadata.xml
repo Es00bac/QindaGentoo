@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>support@sloom.studio</email>
+		<name>QindaQt contributors</name>
+	</maintainer>
+	<longdescription lang="en">
+		Native QindaWeb agent plugin manifests and connection examples for
+		Claude Code, Codex and OpenCode. Uses QindaTK AgentHost through its
+		installed qinda-agent MCP client. No model, browser extension, service
+		activation or per-user configuration changes are performed by the package.
+	</longdescription>
+</pkgmetadata>

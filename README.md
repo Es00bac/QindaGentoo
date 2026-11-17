@@ -16,6 +16,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `net-print/ipp-usb` | OpenPrinting driverless USB transport |
 | `gui-apps/qqterm` | `QindaQt_Apps` |
 | `www-client/qindafox-bin` | `QindaQt_Apps/QindaFox` |
+| `app-misc/qindaweb-agent` | `QindaWeb` (native Claude Code/Codex plugin manifests and OpenCode MCP examples; uses QindaTK AgentHost) |
 | `dev-util/codex-bin` | OpenAI Codex official Linux musl bundle, packaged through Portage |
 | `app-misc/chatgpt-desktop` | OpenAI official Linux desktop RPM, packaged through Portage |
 | `dev-util/claude-code` | Anthropic Claude Code official native release, packaged through Portage |

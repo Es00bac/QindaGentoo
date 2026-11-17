@@ -148,6 +148,7 @@ gui-apps/qindatrellis ~amd64
 
 # Optional developer companions; none is selected by @profile or delivery.
 www-plugins/qindafox-agent ~amd64
+app-misc/qindaweb-agent ~amd64
 app-doc/qindatk-agent-guide ~amd64
 dev-util/jevreader ~amd64
 app-misc/qindadeck-tools ~amd64
