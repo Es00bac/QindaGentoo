@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "engineMajor": 4,
+  "modelMajor": 3,
+  "license": "MPL-2.0",
+  "assets": [
+    {
+      "record": {
+        "name": "model.enes.intgemm.alphas.bin",
+        "schema": 1760721797068,
+        "version": "3.0",
+        "fileType": "model",
+        "attachment": {
+          "hash": "ce7ba731d3352d7e595d96ed4fac513744568eaf9a271daf90b5fa8fa33b195d",
+          "size": 22085725,
+          "filename": "model.enes.intgemm.alphas.bin.zst",
+          "location": "main-workspace/translations-models-v2/1d705201-9be0-40c4-a0b4-18d1e3973777.zst",
+          "mimetype": "application/zstd"
+        },
+        "architecture": "base-memory",
+        "sourceLanguage": "en",
+        "targetLanguage": "es",
+        "decompressedHash": "3b1c399511c01c84c36fae5c0524df44096288efdc8236e182b5c97d7ad2244c",
+        "decompressedSize": 31561787,
+        "filter_expression": "",
+        "id": "4e0e076d-8784-4978-9d68-b3d8d8d4848c",
+        "last_modified": 1760725182907
+      },
+      "file": "model.enes.intgemm.alphas.bin.zst"
+    },
+    {
+      "record": {
+        "name": "vocab.enes.spm",
+        "schema": 1760721793816,
+        "version": "3.0",
+        "fileType": "vocab",
+        "attachment": {
+          "hash": "76b9ef220b22cec379f097852ca6312cabf065d5ddfb05149d5af31aa050ec22",
+          "size": 348996,
+          "filename": "vocab.enes.spm.zst",
+          "location": "main-workspace/translations-models-v2/b2b5907b-8759-4cc8-a721-89c283e6e45b.zst",
+          "mimetype": "application/zstd"
+        },
+        "architecture": "base-memory",
+        "sourceLanguage": "en",
+        "targetLanguage": "es",
+        "decompressedHash": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad",
+        "decompressedSize": 816054,
+        "filter_expression": "",
+        "id": "478bd95a-e9f5-4b98-9c41-e2140bfb2beb",
+        "last_modified": 1760725182903
+      },
+      "file": "vocab.enes.spm.zst"
+    },
+    {
+      "record": {
+        "name": "lex.50.50.enes.s2t.bin",
+        "schema": 1760721795261,
+        "version": "3.0",
+        "fileType": "lex",
+        "attachment": {
+          "hash": "0dd2945dc8a5bbccad6fb1e1dfce137d363de839f4492cab717f60f1f38c09e6",
+          "size": 1687731,
+          "filename": "lex.50.50.enes.s2t.bin.zst",
+          "location": "main-workspace/translations-models-v2/51318160-1249-451f-80fb-12e61f8c1def.zst",
+          "mimetype": "application/zstd"
+        },
+        "architecture": "base-memory",
+        "sourceLanguage": "en",
+        "targetLanguage": "es",
+        "decompressedHash": "7d51237c0a07027dcd61643cfbbb0f8c48597d19907ef53d2cae9d6bec2cf25c",
+        "decompressedSize": 4198436,
+        "filter_expression": "",
+        "id": "fb49bf6d-4532-4717-a577-b1d1da2cff4b",
+        "last_modified": 1760725182900
+      },
+      "file": "lex.50.50.enes.s2t.bin.zst"
+    }
+  ]
+}

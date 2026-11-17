@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person"><email>support@sloom.studio</email><name>QindaQt contributors</name></maintainer>
+  <longdescription lang="en">Pinned Mozilla Firefox Translations data, installed read-only through Portage. No runtime downloading or service activation.</longdescription>
+  <upstream><remote-id type="github">mozilla/translations</remote-id></upstream>
+</pkgmetadata>

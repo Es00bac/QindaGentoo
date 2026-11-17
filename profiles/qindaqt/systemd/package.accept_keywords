@@ -194,3 +194,7 @@ net-wireless/qindasdr ~amd64
 net-wireless/rtl_433 ~amd64
 dev-embedded/qindasdr-esp32-firmware ~amd64
 dev-embedded/esp-sdr-firmware ~amd64
+
+# Optional offline Firefox Translations runtime and English/Spanish models.
+sci-ml/firefox-translations-runtime ~amd64
+sci-ml/firefox-translations-en-es ~amd64
