@@ -496,7 +496,7 @@ an optional developer tool; it is not part of the default desktop delivery.
 
 #### Daily AI application updates
 
-`app-portage/qinda-ai-cli-updater-0.2.0[cron]` installs
+`app-portage/qinda-ai-cli-updater-0.2.1[cron]` installs
 `/etc/cron.daily/qinda-ai-update` on **qinda and qinda-top**. Cronie/anacron
 runs it daily and catches up when a machine was off. The job publishes
 current official releases through qinda's overlay hub, syncs the consuming
@@ -533,7 +533,7 @@ sudo systemctl enable --now cronie.service
 ```
 
 Disable the old `qinda-ai-cli-update.timer` user timer if it was enabled;
-version 0.1.0's timer only published Codex/Claude recipes. Version 0.2.0
+version 0.1.0's timer only published Codex/Claude recipes. Version 0.2.1
 provides the actual daily package updates through cron.
 
 Inspect coverage with `qinda-ai-cli-update --list`, compare official versions

@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 
-SOURCE = Path(__file__).resolve().parents[1] / "app-portage/qinda-ai-cli-updater/files/qinda-ai-cli-update-v2.py"
+SOURCE = Path(__file__).resolve().parents[1] / "app-portage/qinda-ai-cli-updater/files/qinda-ai-cli-update-v3.py"
 sys.path.insert(0, str(SOURCE.parent))
 SPEC = importlib.util.spec_from_file_location("qinda_ai_update", SOURCE)
 updater = importlib.util.module_from_spec(SPEC)
@@ -87,6 +87,22 @@ class ReleaseTests(unittest.TestCase):
 
 
 class RecipeTests(unittest.TestCase):
+    def test_privileged_builds_use_portages_configured_location(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            package = root / "dev-util/codex-bin"
+            package.mkdir(parents=True)
+            (package / "codex-bin-0.169.0.ebuild").write_text("EAPI=8\n")
+            (package / "Manifest").write_text("DIST old 1 SHA512 old\n")
+            (root / "metadata").mkdir()
+            (root / "metadata/qinda-delivery").write_text("=dev-util/codex-bin-0.169.0\n")
+            def execute(*args, **kwargs):
+                if args[:3] == ("portageq", "envvar", "PORTAGE_TMPDIR"):
+                    return "/var/tmp"
+            with patch.object(updater, "run", side_effect=execute), patch.object(updater, "stage_check") as stage:
+                updater.prepare(root, [updater.Release("codex-bin", "0.170.0", ())], root, root / "private-cache")
+            self.assertEqual(stage.call_args.args[2]["PORTAGE_TMPDIR"], "/var/tmp")
+
     def test_no_downgrade_and_highest_revision_is_the_template(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -120,6 +136,8 @@ class RecipeTests(unittest.TestCase):
             (package / "codex-bin-0.163.0.ebuild").write_text("EAPI=8\n")
             (package / "Manifest").write_text("DIST historical 1 SHA512 original\n")
             def corrupt_manifest(*args, **kwargs):
+                if args[0] == "portageq":
+                    return "/var/tmp"
                 (package / "Manifest").write_text("DIST historical 1 SHA512 changed\n")
             release = updater.Release("codex-bin", "0.166.0", ())
             with patch.object(updater, "run", side_effect=corrupt_manifest), patch.object(updater, "stage_check") as stage:
