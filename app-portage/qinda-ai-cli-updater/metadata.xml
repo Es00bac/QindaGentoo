@@ -9,4 +9,7 @@
 	<upstream>
 		<remote-id type="github">Es00bac/QindaGentoo</remote-id>
 	</upstream>
+	<use>
+		<flag name="cron">Install the daily Cronie/anacron update job</flag>
+	</use>
 </pkgmetadata>
