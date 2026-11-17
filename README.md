@@ -20,6 +20,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `dev-util/codex-bin` | OpenAI Codex official Linux musl bundle, packaged through Portage |
 | `app-misc/chatgpt-desktop` | OpenAI official Linux desktop RPM, packaged through Portage |
 | `dev-util/claude-code` | Anthropic Claude Code official native release, packaged through Portage |
+| `dev-util/google-antigravity-cli` | Google Antigravity official standalone CLI (`agy`), packaged through Portage |
 | `dev-util/opencode-bin` | OpenCode official Linux release, packaged through Portage |
 | `app-arch/qindaarchive` | `QindaArchive` (QindaTK archive manager: ZIP, 7z, RAR, tar.*, CAB, ISO and 70+ formats through libarchive, 7-Zip and optional per-format backends) |
 | `dev-util/qindacode` | `QindaCode` (native QindaTK coding workspace; local backend enabled by default) |
@@ -479,6 +480,18 @@ sudo emerge --oneshot '=dev-util/codex-bin-0.169.0::qindaqt' \
   '=dev-util/opencode2-bin-2.3.0::qindaqt' \
   '=dev-util/zcode-3.18.2::qindaqt'
 ```
+
+#### Google Antigravity CLI
+
+`dev-util/google-antigravity-cli-1.5.9` packages Google's official native Linux
+CLI, exposed as `agy`. The amd64 and arm64 archives match both the GitHub
+release SHA256 digests and the official updater's SHA512 manifests. The `agy`
+launcher sets Google's documented `AGY_CLI_DISABLE_AUTO_UPDATE=true`, keeping
+the executable and future release updates owned by Portage.
+
+Install with `sudo emerge --ask dev-util/google-antigravity-cli::qindaqt`, then
+run `agy` in a project directory and complete Google's sign-in flow. This is
+an optional developer tool; it is not part of the default desktop delivery.
 
 #### AI CLI release updates
 

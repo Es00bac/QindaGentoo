@@ -42,6 +42,7 @@ dev-util/rea-agents ~amd64
 net-misc/adguard-cli-bin ~amd64
 dev-util/codex-bin ~amd64
 dev-util/claude-code ~amd64
+dev-util/google-antigravity-cli ~amd64
 dev-util/kimi-code-bin ~amd64
 dev-util/zcode ~amd64
 app-portage/qinda-ai-cli-updater ~amd64
