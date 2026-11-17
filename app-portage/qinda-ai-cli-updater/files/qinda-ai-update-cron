@@ -1,0 +1,4 @@
+#!/bin/sh
+# Cronie/anacron runs this daily and catches up after a machine was off.
+umask 027
+exec /usr/bin/qinda-ai-cli-update --daily >> /var/log/qinda-ai-update.log 2>&1
