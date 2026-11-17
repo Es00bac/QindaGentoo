@@ -547,6 +547,14 @@ to stage changes without publication. Offline checks:
 python3 -B -m unittest discover -s tests -p test_ai_cli_updater.py -v
 ```
 
+Installed on **both hosts on 2026-11-16**: updater 0.2.1, Antigravity CLI
+1.5.9 (`agy`), and Antigravity App 2.32.1. The real cron wrapper completed
+successfully on each host and Cronie is enabled and active. The first run
+installed Claude Code 2.1.326, ChatGPT Desktop 26.1111.21308 and Claude
+Desktop 5.11492.5; the other covered tools already matched their official
+release feeds. All 22 offline regression checks pass. Running desktop
+sessions were preserved; their new versions apply on the next launch.
+
 Installed acceptance on qinda-top (2026-10-13): all 44 Codex files and 2
 symlinks and all 3,544 desktop files matched Portage's CONTENTS records. Codex
 version/help checks passed. The desktop executable, bundled Node runtime and
