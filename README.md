@@ -1355,3 +1355,18 @@ completed with inherited build limits, all 141 owned files pass `qcheck`, and
 the installed Books/agent clients pass the 199-operation discovery,
 invoice/payment/retry, PDF, Read/MCP and default-disconnection checks in an
 isolated offscreen session. Running user applications were preserved.
+
+## Native Save dialog correction — 2026-11-17
+
+`dev-libs/qindatk-0.1.0-r26` pins c0a09495d7984218dbc08aadcab10664dda15ecb
+on top of installed r25, preserving ABI subslot 18. A Save file URL now selects
+the parent folder and suggested leaf separately; a nonexistent destination
+no longer leaves a blank filename in the process working directory.
+
+The signed Portage package is installed on both machines, with matching shared
+library/widgets archive hashes and passing package integrity checks. Native
+browser fixtures on qinda pass at 100% and 150%: first-attachment routing,
+folder/name defaults, seat input, exact downloaded bytes, Escape cancellation
+and cleanup. The laptop used binary-only Portage; its running apps/desktop
+were preserved. QindaWeb's separate font-publication repair is still undergoing
+its combined gate and is not included in installed browser r3.

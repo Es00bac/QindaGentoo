@@ -85,7 +85,7 @@
 # follow the desktop's application font in every QindaTK application, and
 # status colours from QST tokens take the status hue. Same ABI (0/18). r24
 # (D-364 alone) was published but never installed.
-=dev-libs/qindatk-0.1.0-r25
+=dev-libs/qindatk-0.1.0-r26
 # 2026-11-05: QindaOffice a22a182, completed in-flight Calc parity components.
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,
