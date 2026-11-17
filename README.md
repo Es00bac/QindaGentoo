@@ -1393,8 +1393,11 @@ actual AdGuard traffic/certificate qualification and interceptor retirement,
 advanced input/frame/upload actions, runtime/ESR work and later native
 qualification remain. The reported reload crash is not claimed fixed.
 
-QindaWeb r6 candidate pins `bf5fb5c8d0a1865f0677203d807fa2a6b28badd1`: native AltGr
+QindaWeb r6 pins `bf5fb5c8d0a1865f0677203d807fa2a6b28badd1`: native AltGr
 typing and action-owned keymap snapshots, with refusal after a layout change.
-Source/routine/full Gecko agent and wire input checks pass on qinda. This
-recipe is prepared for a Portage build; r5 remains the published default
-until signed build/install and binary-only laptop delivery are verified.
+Source/routine/full Gecko agent and wire input checks pass on qinda. The
+signed r6 is installed and integrity-checked on both hosts; laptop delivery
+was binary-only. Installed native MCP at150% also passes trusted typing,
+Backspace, revocation/replay and clean quit. The100% startup/click failures
+remain open. Exact default delivery now selects r6, preserving the installed
+milestone across normal synchronization. This is not final readiness.
