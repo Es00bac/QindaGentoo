@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person"><email>cabewse@users.noreply.github.com</email><name>QindaQt contributors</name></maintainer>
+  <longdescription>
+    Terminal menu for the tmux sessions on another machine, reached over ssh:
+    a live preview of each session, and attaching, creating, renaming and
+    closing sessions. Detaching returns to the menu.
+  </longdescription>
+</pkgmetadata>

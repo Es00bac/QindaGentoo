@@ -198,3 +198,6 @@ dev-embedded/esp-sdr-firmware ~amd64
 # Optional offline Firefox Translations runtime and English/Spanish models.
 sci-ml/firefox-translations-runtime ~amd64
 sci-ml/firefox-translations-en-es ~amd64
+
+# Optional terminal menu for the tmux sessions on another machine; no default installation.
+app-misc/qindamux ~amd64

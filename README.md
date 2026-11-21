@@ -37,6 +37,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `sci-ml/stable-diffusion-cpp`, `sci-ml/moss-image-models` | Pinned native Vulkan runtime and MOSS Base/SFT model data |
 | `app-misc/venusprolinux` | `QindaVenusPro` (Venus Pro mouse utility with the QindaTK interface) |
 | `app-misc/qindamouse` | `QindaMouse` (optional multi-family mouse configuration and host bindings; [candidate notes](app-misc/qindamouse/README.md)) |
+| `app-misc/qindamux` | `QindaMux` (optional terminal menu for the tmux sessions on another machine over ssh: live preview, attach, create, rename and close; one Python file) |
 | `games-emulation/qindasnes9x` | `QindaSnes9x` (Snes9x 1.63 SNES emulator with the QindaTK interface; upstream release + frontend snapshot; non-commercial core, `bindist` restricted) |
 | `games-util/origin-beta-bin` | Qind Qompany: Origin of Species private beta launcher; validated binary from qinda |
 | `app-office/obsidian` | Obsidian public Linux desktop release, packaged through Portage |
