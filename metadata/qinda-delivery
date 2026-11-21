@@ -100,7 +100,7 @@
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,
 # accountant centers; required advanced QuickBooks feature backlog remains open.
-=gui-apps/qindaoffice-0.1.0_p20261111
+=gui-apps/qindaoffice-0.1.0_p20261121
 # 2026-11-16: container-wm 41e34917: tokens publish synchronously; columns grow with text.
 # 2026-11-16: -r1 (container-wm 926fc84c) lays the dashboard out from text units.
 =gui-apps/qindaqt-system-monitor-0.1.0_pre20261116-r1
