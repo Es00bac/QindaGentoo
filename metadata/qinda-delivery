@@ -51,8 +51,13 @@
 # cut from the same commit, and adopt it at the next login.
 # 2026-11-16: r57 (container-wm 926fc84c) repairs r56: application tokens publish
 # synchronously, the notification applet imports Tokens, roster members tolerate a null host.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r57
-=app-accessibility/gabbee-0.1.0_p20261002-r9
+# 2026-11-20 voice commands: desktop r58 is one build of package/voice-assistant-r58 (2fecc50e4):
+# hub main 593ba9530 joined with the r57 line. WindowManagement1 gains DescribeScene and
+# rename-tab (ADR-0462), and the bug sweep merged after r57 is included. Gabbee 0.1.0_p20261120
+# (2701fd4) adds the optional voice assistant, off unless GABBEE_ASSISTANT=1. qinda installed both
+# from source on 2026-11-20; the compositor plugin is adopted at the next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r58
+=app-accessibility/gabbee-0.1.0_p20261120
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
 =gui-apps/qindalink-0.1.0_pre20261116
