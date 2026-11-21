@@ -56,7 +56,12 @@
 # rename-tab (ADR-0462), and the bug sweep merged after r57 is included. Gabbee 0.1.0_p20261120
 # (2701fd4) adds the optional voice assistant, off unless GABBEE_ASSISTANT=1. qinda installed both
 # from source on 2026-11-20; the compositor plugin is adopted at the next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r58
+# 2026-11-20 auto-hidden maximized title bars: desktop r59 is one build of
+# package/maximized-title-r59 (5b54a78a5): hub main 215269488 joined with the r58 line. Settings >
+# Appearance gains "When maximized" for windows and for containers (ADR-0463); both default to
+# "shown". Restart the resident qindaqt-settings-service after the install (two new Settings1
+# keys); the decoration and compositor plugins are adopted at the next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r59
 =app-accessibility/gabbee-0.1.0_p20261120
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
