@@ -109,7 +109,9 @@
 =x11-misc/qinda-patrol-0.2.0
 =x11-misc/circuit-reef-1.1.0
 =x11-misc/prism-circuit-1.5.1
-=x11-misc/prism-brawl-1.4.4
+# 2026-11-21: Prism Brawl 2.0.0 (the climb), owner decision: qinda-top already runs it,
+# qinda adopts it at its next full sync.
+=x11-misc/prism-brawl-2.0.0
 =x11-misc/starward-reimagined-2.1.0
 # 2026-09-25: GE-Proton 11-6 as a pinned, system-wide compatibility tool.
 # GE-Proton11-7 froze WoW's render loop ~1.2 s every ~2 s on qinda-top (55% of
