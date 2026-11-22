@@ -61,7 +61,12 @@
 # Appearance gains "When maximized" for windows and for containers (ADR-0463); both default to
 # "shown". Restart the resident qindaqt-settings-service after the install (two new Settings1
 # keys); the decoration and compositor plugins are adopted at the next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r59
+# 2026-11-22 dropped container title rows: desktop r60 is one build of
+# package/dropped-title-r60 (04647dc3d): hub main 175a82ba2 joined with the r59 line. A maximized
+# container's auto-hidden title row hangs from the top of the screen when it drops (ADR-0464): no
+# frame edge across the split-deck gap, no member focus cue below the row. Compositor plugin
+# only; adopted at the next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r60
 =app-accessibility/gabbee-0.1.0_p20261120
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
