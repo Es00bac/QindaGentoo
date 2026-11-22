@@ -186,6 +186,17 @@ def apply_stage(stage):
     keywords.write_text("\n".join(dict.fromkeys(previous + additions)) + "\n")
 
 
+def pin_available(cpv, trees):
+    """Whether this host can honour a pin that has no recipe in the overlay.
+
+    Its repository may have dropped the version since it was pinned: ::gentoo
+    removed dev-qt/qtwebengine-6.11.1 while both hosts still ran it, and every
+    bare run stopped there although emerge --noreplace accepts the installed
+    copy. A host that neither has the version nor can get it still stops.
+    """
+    return any(trees[name].dbapi.cpv_exists(cpv) for name in ("porttree", "vartree"))
+
+
 def packages(atoms, prepare_only):
     import portage
     repository = overlay()
@@ -205,8 +216,9 @@ def packages(atoms, prepare_only):
                 # A pinned package from another repository (x11-misc/dotool
                 # from ::guru): nothing to stage, Portage resolves it where
                 # the host already has it configured.
-                if not portage.db[portage.root]["porttree"].dbapi.cpv_exists(atom.cpv):
-                    raise RuntimeError(f"No repository provides {value}")
+                if not pin_available(atom.cpv, portage.db[portage.root]):
+                    raise RuntimeError(f"No repository provides {value},"
+                                       " and it is not installed here")
                 continue
             text = recipe.read_text()
             target = stage / "overlay" / atom.cp
