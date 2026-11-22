@@ -153,10 +153,13 @@
 # The screensavers follow their newest releases instead of the 2026-09-23
 # pins, and qinda gains what only qinda-top had: Gabbee's offline Whisper
 # dictation, VenusPro, SDRangel, QindaStudio's and OBS's plugins, QindaFox.
-=app-accessibility/gabbee-0.1.0_p20261002-r8
+# 2026-11-21: pins that lagged what both hosts run are brought level, so a bare
+# run no longer plans downgrades: the Gabbee r8 line that stood here is gone
+# (p20261120 is pinned above; two pins in one slot made every bare run
+# unsolvable), and VenusPro names 0.4.1-r1.
 =app-accessibility/faster-whisper-models-20260922
 =dev-python/av-17.0.1
-=app-misc/venusprolinux-0.3.0_p20260918-r1
+=app-misc/venusprolinux-0.4.1-r1
 =net-wireless/sdrangel-7.27.2-r1
 =media-gfx/qindastudio-0.2.0
 =media-plugins/obs-qindaqt-0.1.0_pre20260921-r2
@@ -263,17 +266,19 @@
 =games-action/afterbliss-0.3.0_p20261011
 
 # Origin beta-20261017.1: validated portable launcher; private channels remain user configuration.
-=games-util/origin-beta-bin-0.2.0_p20261017
+# 2026-11-21: both hosts run the beta-20261105.2 kit launcher; the pin follows.
+=games-util/origin-beta-bin-0.2.0_p20261105
 
 # QindaFirewall 08c7064: journal break-in alerts in plain English, ufw/nftables helper
 # (security-reviewed; 9 test suites pass on both hosts).
 # r1 eff1687: Devices page (known devices, per-kind behaviour checks), no false
 # port-scan alerts for SSDP/Tailscale, reviewed safe defaults for discovery replies.
-=gui-apps/qindafirewall-0.1.0_p20261031-r1
+# 2026-11-21: both hosts run r3 (ufw6 chains are ufw's own); the pin follows.
+=gui-apps/qindafirewall-0.1.0_p20261031-r3
 
 # QindaBorders 8cade61: keyboard and mouse sharing between qinda and qinda-top
 # (InputCapture portal + uinput over Tailscale); live-tested both ways.
-=gui-apps/qindaborders-0.1.0_p20261103
+# 2026-11-21: the p20261103 line that stood here is gone; p20261105 is pinned above.
 
 # QindaSnes9x d9547e6: the Snes9x 1.63 SNES emulator with the QindaTK interface
 # (global menu, controls editor, gamepad hot-plug with the SNES layout, states,
