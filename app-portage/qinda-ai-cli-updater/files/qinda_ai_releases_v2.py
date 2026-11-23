@@ -247,9 +247,19 @@ def latest_releases():
     antigravity = antigravity_release(json.loads(get("https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest")))
     opencode = github_release(json.loads(get("https://api.github.com/repos/anomalyco/opencode/releases/latest")),
         "anomalyco/opencode", "opencode-bin", {"opencode-linux-x64.tar.gz": "opencode-bin-{ver}-amd64.tar.gz"})
-    kimi = github_release(json.loads(get("https://api.github.com/repos/MoonshotAI/kimi-code/releases/latest")),
+    # Kimi tags CLI and desktop releases in one feed, and GitHub's releases/latest
+    # endpoint returns the newest stable across both, so a desktop release fails
+    # the CLI prefix check and aborts every tool's refresh. Scan the feed for the
+    # newest stable CLI-tagged release instead.
+    prefix = "@moonshot-ai/kimi-code@"
+    kimi_releases = [r for r in json.loads(get("https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=100"))
+                     if not r.get("draft") and not r.get("prerelease")
+                     and r.get("tag_name", "").startswith(prefix)]
+    if not kimi_releases:
+        raise ValueError("Kimi has no stable CLI release in its release feed")
+    kimi = github_release(max(kimi_releases, key=lambda r: version(r["tag_name"][len(prefix):])),
         "MoonshotAI/kimi-code", "kimi-code-bin", {"kimi-code-linux-x64.tar.gz": "kimi-code-bin-{ver}-linux-x64.tar.gz"},
-        prefix="@moonshot-ai/kimi-code@")
+        prefix=prefix)
     chatgpt = chatgpt_release(get(f"{CHATGPT_BASE}/repodata/repomd.xml"))
     desktop = claude_desktop_release(get(f"{CLAUDE_DESKTOP_BASE}/dists/stable/main/binary-amd64/Packages"))
     zcode = zcode_release(get("https://zcode.z.ai/en"))
