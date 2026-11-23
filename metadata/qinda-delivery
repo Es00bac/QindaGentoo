@@ -236,8 +236,8 @@
 # placement and native browsing checks pass at 100/150 percent. Qt r8 preserves
 # earlier input/XR patches; framed pointers are opt-in on the private display.
 =dev-qt/qtwayland-6.11.1-r8
-# 2026-11-17: signed r3, source 22426bd; assistant consent and placed DevTools.
-=www-client/qindaweb-0.4.0_alpha1-r6
+# 2026-11-23: r7, source 2e0264b; 63 audited bug fixes (uploads, stuck Alt, reload crashes, Bare mode).
+=www-client/qindaweb-0.4.0_alpha1-r7
 
 # 2026-09-30: reviewed graphical removable-media handler; compatibility login
 # autostart for the installed desktop, with per-media mount/read-only choices.
