@@ -66,7 +66,13 @@
 # container's auto-hidden title row hangs from the top of the screen when it drops (ADR-0464): no
 # frame edge across the split-deck gap, no member focus cue below the row. Compositor plugin
 # only; adopted at the next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r60
+# 2026-11-23 Urushi option set & active split focus: desktop r61 is one build of
+# package/urushi-r61 (7eec5555c): hub main 17fdada3f joined with the r60 line.
+# Adds twin Urushi themes (Lacquer dark & Washi light), lacquer-inlay + medallions chrome,
+# urushi-atelier three-zone layout with upper-left global menu, multi-input applets,
+# 5 bundled wallpapers, Kintsugi Nocturne screensaver, and 5-layer active split focus (ADR-0465).
+# Restart resident qindaqt-settings-service after install; plugins adopt at next login.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r61
 =app-accessibility/gabbee-0.1.0_p20261120
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
