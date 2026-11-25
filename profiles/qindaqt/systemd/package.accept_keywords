@@ -201,3 +201,6 @@ sci-ml/firefox-translations-en-es ~amd64
 
 # Optional terminal menu for the tmux sessions on another machine; no default installation.
 app-misc/qindamux ~amd64
+
+# Optional private security camera recorder.
+media-video/sec-cam ~amd64
