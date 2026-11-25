@@ -20,7 +20,7 @@
 # 2026-10-13: latest official standalone release, checked against OpenAI's SHA256.
 # 2026-11-02: official latest channels, verified payloads and Portage staging images.
 =dev-util/codex-bin-0.172.0
-=dev-util/claude-code-2.1.331
+=dev-util/claude-code-2.1.332
 =dev-util/opencode-bin-1.19.6
 =app-office/obsidian-1.13.7-r1
 # 2026-10-17: r31 repairs selected-radio helper bus visibility; Gabbee r8
