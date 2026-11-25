@@ -1,6 +1,6 @@
 EAPI=8
 
-PYTHON_COMPAT=( python3_13 )
+PYTHON_COMPAT=( python3_{13,14} )
 
 inherit python-single-r1 systemd
 
