@@ -20,6 +20,7 @@ Repository name: `qindaqt`. One overlay for everything developed here:
 | `dev-util/codex-bin` | OpenAI Codex official Linux musl bundle, packaged through Portage |
 | `app-misc/chatgpt-desktop` | OpenAI official Linux desktop RPM, packaged through Portage |
 | `dev-util/claude-code` | Anthropic Claude Code official native release, packaged through Portage |
+| `dev-util/devin-cli` | Cognition Devin CLI official Linux bundle, packaged through Portage |
 | `dev-util/google-antigravity-cli` | Google Antigravity official standalone CLI (`agy`), packaged through Portage |
 | `dev-util/google-antigravity` | Google Antigravity 2 desktop app (separate from Antigravity IDE), imported from GURU and updated from Google's download page |
 | `dev-util/opencode-bin` | OpenCode official Linux release, packaged through Portage |
