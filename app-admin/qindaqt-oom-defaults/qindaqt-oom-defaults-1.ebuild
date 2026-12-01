@@ -7,9 +7,9 @@ inherit systemd
 
 DESCRIPTION="systemd-oomd policy and OOM protection for remote access on QindaQt hosts"
 HOMEPAGE="https://github.com/Es00bac/QindaQt"
+S="${WORKDIR}"
 
 LICENSE="GPL-3+"
-S="${WORKDIR}"
 SLOT="0"
 KEYWORDS="~amd64"
 
