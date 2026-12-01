@@ -305,3 +305,9 @@
 # rar-create is on (owner decision 2026-11-08): app-arch/rar is trialware,
 # licence after 40 days.
 =app-arch/qindaarchive-0.1.2
+# 2026-11-30: official Google Colab CLI 0.8.0 (Colab GPU/TPU runtimes in the
+# owner's Google AI plan; remote-generation backend for Sloom Studio Flow).
+# Self-update through pip/uv is patched out; updates come from this overlay.
+=dev-python/jupyter-mimetypes-0.2.0
+=dev-python/jupyter-kernel-client-0.9.0
+=dev-python/google-colab-cli-0.8.0

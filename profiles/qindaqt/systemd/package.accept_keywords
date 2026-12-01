@@ -205,3 +205,11 @@ app-misc/qindamux ~amd64
 
 # Optional private security camera recorder.
 media-video/sec-cam ~amd64
+
+# Google Colab CLI: run code on the Colab GPU/TPU runtimes that come with the
+# owner's Google AI plan, and the backend Sloom Studio Flow uses for remote
+# generation. Its OAuth helper is still in ::gentoo testing.
+dev-python/google-colab-cli ~amd64
+dev-python/jupyter-kernel-client ~amd64
+dev-python/jupyter-mimetypes ~amd64
+dev-python/google-auth-oauthlib ~amd64
