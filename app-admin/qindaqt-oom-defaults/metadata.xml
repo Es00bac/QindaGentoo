@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">Memory-exhaustion defaults for QindaQt hosts that run
+	many concurrent agent and build workloads. systemd-oomd kills the worst
+	unit or scope under user@.service after 20 seconds of memory pressure
+	above 50%, or once swap use passes 85%, so the machine stays responsive
+	instead of thrashing until the kernel OOM killer fires. sshd and
+	tailscaled get a strongly negative OOM score so remote access survives.
+	The compositor session scope is outside user@.service and is not a
+	systemd-oomd candidate.</longdescription>
+	<upstream>
+		<remote-id type="github">Es00bac/QindaQt</remote-id>
+	</upstream>
+</pkgmetadata>
