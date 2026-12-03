@@ -72,7 +72,7 @@
 # urushi-atelier three-zone layout with upper-left global menu, multi-input applets,
 # 5 bundled wallpapers, Kintsugi Nocturne screensaver, and 5-layer active split focus (ADR-0465).
 # Restart resident qindaqt-settings-service after install; plugins adopt at next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r65
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r66
 =app-accessibility/gabbee-0.1.0_p20261120
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
