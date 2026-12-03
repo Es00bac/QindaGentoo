@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Verify and stage the exact r65 binary package into Portage's empty image."""
 
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 from pathlib import Path
 import shutil
 import sys
@@ -10,7 +10,7 @@ import tempfile
 import portage
 from portage.gpkg import gpkg
 
-archive, recipe, image, scratch = map(Path, sys.argv[1:])
+archive, image, scratch = map(Path, sys.argv[1:])
 assert image.is_absolute() and image.resolve() != Path("/")
 assert not image.exists() or not any(image.iterdir())
 
@@ -31,8 +31,10 @@ with tempfile.TemporaryDirectory(prefix="r65-public-gpg-", dir=scratch) as direc
     settings.features.discard("binpkg-ignore-signature")
     settings.features.add("binpkg-request-signature")
     package = gpkg(settings, gpkg_file=str(archive), verify_signature=True)
-    metadata = package.get_metadata([recipe.name, "PF", "SLOT"])
-    assert metadata[recipe.name] == recipe.read_bytes()
+    recipe = "qindaqt-desktop-0.1.0_pre20261002-r65.ebuild"
+    metadata = package.get_metadata([recipe, "PF", "SLOT"])
+    assert sha256(metadata[recipe]).hexdigest() == (
+        "9c93eb2d68dc14634d4c26d80385df9aef5023d89cf9a200372ecf5fbf1f7530")
     assert metadata["PF"].strip() == b"qindaqt-desktop-0.1.0_pre20261002-r65"
     assert metadata["SLOT"].strip() == b"0/1"
     package.decompress(str(image))

@@ -231,7 +231,7 @@ src_compile() {
 src_install() {
 	python3 "${FILESDIR}/qindaqt-desktop-r66-stage-base.py" \
 		"${DISTDIR}/qindaqt-desktop-0.1.0_pre20261002-r65-1.gpkg.tar" \
-		"${O}/qindaqt-desktop-0.1.0_pre20261002-r65.ebuild" "${D}" "${T}" \
+		"${D}" "${T}" \
 		|| die "Signed r65 image verification failed"
 	DESTDIR="${T}/settings-image" cmake \
 		-DCMAKE_INSTALL_COMPONENT=SettingsAppearanceRuntime \
