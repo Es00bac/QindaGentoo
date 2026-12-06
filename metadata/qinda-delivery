@@ -80,13 +80,15 @@
 # qindaqt-kwin r9, qqterm/qqmpv/gabbee/qindaoffice -r1, qinda-icons/seven -r3,
 # removable-media/system-monitor -r2 share the r67 archive). QMP3 keyring pipe:
 # sign out and in after installing; restart qindaqt-settings-service.
+# Second sweep (same day): 14 more first-party pins move to public GitHub
+# archives (redacted repos use their public commit IDs); code is unchanged.
 =gui-wm/qindaqt-desktop-0.1.0_pre20261002-r67
 =app-accessibility/gabbee-0.1.0_p20261120-r1
-=gui-apps/qindaborders-0.1.0_p20261105
+=gui-apps/qindaborders-0.1.0_p20261105-r1
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
 =gui-apps/qindalink-0.1.0_pre20261116
-=app-accessibility/qindahear-0.1.0-r1
-=media-gfx/qindaanime-studio-0.1.0_p20261105
+=app-accessibility/qindahear-0.1.0-r2
+=media-gfx/qindaanime-studio-0.1.0_p20261105-r1
 =virtual/notification-daemon-0-r1
 =x11-misc/qindaqt-xdg-menu-1.0.0
 =gui-wm/qindaqt-kwin-6.6.6_p1-r9
@@ -125,13 +127,13 @@
 =gui-apps/qindaqt-system-monitor-0.1.0_pre20261116-r2
 =x11-misc/dotool-1.6
 =x11-themes/qinda-seven-1.0.0_p20260928-r3
-=x11-misc/qinda-patrol-0.2.0
-=x11-misc/circuit-reef-1.1.0
+=x11-misc/qinda-patrol-0.2.0-r1
+=x11-misc/circuit-reef-1.1.0-r1
 =x11-misc/prism-circuit-1.5.1
 # 2026-11-21: Prism Brawl 2.0.0 (the climb), owner decision: qinda-top already runs it,
 # qinda adopts it at its next full sync.
 =x11-misc/prism-brawl-2.0.0
-=x11-misc/starward-reimagined-2.1.0
+=x11-misc/starward-reimagined-2.1.0-r1
 # 2026-09-25: GE-Proton 11-6 as a pinned, system-wide compatibility tool.
 # GE-Proton11-7 froze WoW's render loop ~1.2 s every ~2 s on qinda-top (55% of
 # frames stalled vs 0-2% on 11-6); games must name an exact build. Pulls
@@ -180,9 +182,9 @@
 # unsolvable), and VenusPro names 0.4.1-r1.
 =app-accessibility/faster-whisper-models-20260922
 =dev-python/av-17.0.1
-=app-misc/venusprolinux-0.4.1-r1
+=app-misc/venusprolinux-0.4.1-r2
 =net-wireless/sdrangel-7.27.2-r1
-=media-gfx/qindastudio-0.2.0
+=media-gfx/qindastudio-0.2.0-r1
 =media-plugins/obs-qindaqt-0.1.0_pre20260921-r2
 =www-client/qindafox-bin-155.0.1-r2
 # 2026-09-26: qindaoffice p20260926-r4 (QindaOffice 0fbb89d): Recovered Documents dialog.
@@ -245,7 +247,7 @@
 # earlier input/XR patches; framed pointers are opt-in on the private display.
 =dev-qt/qtwayland-6.11.1-r8
 # 2026-11-23: r7, source 2e0264b; 63 audited bug fixes (uploads, stuck Alt, reload crashes, Bare mode).
-=www-client/qindaweb-0.4.0_alpha1-r7
+=www-client/qindaweb-0.4.0_alpha1-r8
 
 # 2026-09-30: reviewed graphical removable-media handler; compatibility login
 # autostart for the installed desktop, with per-media mount/read-only choices.
@@ -265,8 +267,8 @@
 =net-print/qindaqt-printing-1-r1
 
 # Native QindaPhotoCraft; source builds stay on qinda-top while the game server runs.
-=dev-libs/qindatk-raster-0.1.0
-=media-gfx/qindaphotocraft-0.1.0-r1
+=dev-libs/qindatk-raster-0.1.0-r1
+=media-gfx/qindaphotocraft-0.1.0-r2
 # 2026-10-09: qindaoffice p20261009 (QindaOffice b84c4b1, M60-M87): Office
 #   interchange (docx/xlsx/pptx/vsdx/accdb), QindaBase, QindaPlan, QindaDiagram.
 # 2026-10-10: qindaoffice p20261010 (QindaOffice 0ce1cca, M88/D-096 and
@@ -295,7 +297,7 @@
 # r1 eff1687: Devices page (known devices, per-kind behaviour checks), no false
 # port-scan alerts for SSDP/Tailscale, reviewed safe defaults for discovery replies.
 # 2026-11-21: both hosts run r3 (ufw6 chains are ufw's own); the pin follows.
-=gui-apps/qindafirewall-0.1.0_p20261031-r3
+=gui-apps/qindafirewall-0.1.0_p20261031-r4
 
 # QindaBorders 8cade61: keyboard and mouse sharing between qinda and qinda-top
 # (InputCapture portal + uinput over Tailscale); live-tested both ways.
@@ -305,14 +307,14 @@
 # (global menu, controls editor, gamepad hot-plug with the SNES layout, states,
 # rewind, cheats); 11-check headless smoke test passes in the Portage sandbox.
 # The Snes9x core is non-commercial; the recipe is bindist restricted.
-=games-emulation/qindasnes9x-1.63_p20261107
+=games-emulation/qindasnes9x-1.63_p20261107-r1
 
 # QindaArchive 0.1.2: QindaTK archive manager (75 formats via libarchive,
 # 7-Zip and per-format backends). Its plain Tk.MenuBar reaches the QindaQt
 # global menu through QindaTK r21 (D-361); no desktop libraries needed.
 # rar-create is on (owner decision 2026-11-08): app-arch/rar is trialware,
 # licence after 40 days.
-=app-arch/qindaarchive-0.1.2
+=app-arch/qindaarchive-0.1.2-r1
 # 2026-11-30: official Google Colab CLI 0.8.0 (Colab GPU/TPU runtimes in the
 # owner's Google AI plan; remote-generation backend for Sloom Studio Flow).
 # Self-update through pip/uv is patched out; updates come from this overlay.
