@@ -21,9 +21,9 @@ S="${WORKDIR}/Animator-${ANIMATOR_COMMIT}"
 # and the /usr/bin/electron-<slot> launcher it provides.
 ELECTRON_SLOT=44
 
-# The recipe's license is unchanged: all-rights-reserved. The public repository now carries a
-# COPYING file (GPL-3); adopting it here is the owner's decision, so this snapshot does not.
-LICENSE="all-rights-reserved"
+# GPL-3.0-or-later, the license the owner chose when the repository was published (it carries a
+# COPYING file). The live animator-9999 ebuild keeps its older all-rights-reserved declaration.
+LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="bindist mirror"
