@@ -214,3 +214,20 @@ dev-python/google-colab-cli ~amd64
 dev-python/jupyter-kernel-client ~amd64
 dev-python/jupyter-mimetypes ~amd64
 dev-python/google-auth-oauthlib ~amd64
+
+# Public install (docs/INSTALL.md): ::gentoo and this overlay are the only
+# repositories, on a stable amd64 system. These ~amd64 pieces are pulled in by the
+# desktop closure and had no entry above; a clean `emerge -pv @profile` stopped at
+# each of them.
+# The icon families shared by the desktop and the appearance pack.
+x11-themes/qinda-icons ~amd64
+# The desktop's application-menu definition (an @profile member).
+x11-misc/qindaqt-xdg-menu ~amd64
+# Qind Qompany signage face, a desktop dependency since r56.
+media-fonts/barlow ~amd64
+# The media player the desktop pulls in as a PDEPEND.
+media-video/qqmpv ~amd64
+# The desktop is built and tested against the Plasma 6.6.6 line and pins these
+# exact versions. ::gentoo no longer carries 6.6.6, so the overlay does.
+=kde-plasma/kwayland-6.6.6* ~amd64
+=kde-plasma/layer-shell-qt-6.6.6* ~amd64

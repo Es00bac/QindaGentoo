@@ -63,3 +63,11 @@ x11-misc/sddm qindaqt
 # Origin of Species level tools (Games/QQ_SP tools/solid): the solid-modeling language drives
 # the Manifold kernel from Python (manifold3d); the same kernel OpenSCAD uses.
 sci-mathematics/manifold python
+
+# QML and Quick must carry the same accessibility support as qtbase. qindaqt-kwin,
+# PyQt6 and QindaTK depend on qtdeclarative[accessibility=] matching qtbase, and
+# without this the solver tries to switch accessibility off everywhere.
+dev-qt/qtdeclarative accessibility
+# QindaOffice's LibreOffice integration pulls Qt Multimedia, Quick 3D and assimp,
+# which needs virtual/minizip, which needs zlib built with minizip.
+sys-libs/zlib minizip
