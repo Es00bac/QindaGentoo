@@ -72,8 +72,16 @@
 # urushi-atelier three-zone layout with upper-left global menu, multi-input applets,
 # 5 bundled wallpapers, Kintsugi Nocturne screensaver, and 5-layer active split focus (ADR-0465).
 # Restart resident qindaqt-settings-service after install; plugins adopt at next login.
-=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r66
-=app-accessibility/gabbee-0.1.0_p20261120
+# 2026-12-06: desktop r67 is the first public full source build (QindaQt public
+# 93ed2f375 = hub main 2d8224a26: ADR-0467 keyring — movable prompt window that
+# says why, DeclareReason/qindaqt-keyringctl, one always-unlocked keyring, sign-in
+# password adoption, top-bar keyring applet — joined with the installed r66 line).
+# Every first-party pin below now fetches a public GitHub archive (qindatk r27,
+# qindaqt-kwin r9, qqterm/qqmpv/gabbee/qindaoffice -r1, qinda-icons/seven -r3,
+# removable-media/system-monitor -r2 share the r67 archive). QMP3 keyring pipe:
+# sign out and in after installing; restart qindaqt-settings-service.
+=gui-wm/qindaqt-desktop-0.1.0_pre20261002-r67
+=app-accessibility/gabbee-0.1.0_p20261120-r1
 =gui-apps/qindaborders-0.1.0_p20261105
 # 2026-11-16: container-wm 41e34917 publishes application tokens synchronously.
 =gui-apps/qindalink-0.1.0_pre20261116
@@ -81,14 +89,14 @@
 =media-gfx/qindaanime-studio-0.1.0_p20261105
 =virtual/notification-daemon-0-r1
 =x11-misc/qindaqt-xdg-menu-1.0.0
-=gui-wm/qindaqt-kwin-6.6.6_p1-r8
+=gui-wm/qindaqt-kwin-6.6.6_p1-r9
 # 2026-11-10: exact terminal viewport and cached/batched row rendering (a431eb6).
 # Existing interaction/accessibility repairs retained; engine parity remains open.
 # 2026-11-15: qqterm 0.4.0 (215554e) hosts agent CLIs: negotiated keys, safe
 # paste, program clipboard, attention and status, seamless box drawing; also
 # the first package of the selection and command-assistant work. Needs qindatk r23.
-=gui-apps/qqterm-0.4.0
-=media-video/qqmpv-0.1.0_p20260920
+=gui-apps/qqterm-0.4.0-r1
+=media-video/qqmpv-0.1.0_p20260920-r1
 # 2026-10-10: coordinated QindaTK r18 (Office controls and mail adapters)
 # with the rebuilt Office integration. The r17 Scroll focus-reveal repair
 # remains in this toolkit source; Office also paints long pages in bounded tiles.
@@ -106,17 +114,17 @@
 # follow the desktop's application font in every QindaTK application, and
 # status colours from QST tokens take the status hue. Same ABI (0/18). r24
 # (D-364 alone) was published but never installed.
-=dev-libs/qindatk-0.1.0-r26
+=dev-libs/qindatk-0.1.0-r27
 # 2026-11-05: QindaOffice a22a182, completed in-flight Calc parity components.
 # Native drawings/charts/selectors and Page Layout/Options/proofing; broader backlog remains open.
 # 2026-11-11: QindaBooks D-157, 199 current-service/workflow agent operations,
 # accountant centers; required advanced QuickBooks feature backlog remains open.
-=gui-apps/qindaoffice-0.1.0_p20261121
+=gui-apps/qindaoffice-0.1.0_p20261121-r1
 # 2026-11-16: container-wm 41e34917: tokens publish synchronously; columns grow with text.
 # 2026-11-16: -r1 (container-wm 926fc84c) lays the dashboard out from text units.
-=gui-apps/qindaqt-system-monitor-0.1.0_pre20261116-r1
+=gui-apps/qindaqt-system-monitor-0.1.0_pre20261116-r2
 =x11-misc/dotool-1.6
-=x11-themes/qinda-seven-1.0.0_p20260928-r2
+=x11-themes/qinda-seven-1.0.0_p20260928-r3
 =x11-misc/qinda-patrol-0.2.0
 =x11-misc/circuit-reef-1.1.0
 =x11-misc/prism-circuit-1.5.1
@@ -198,7 +206,7 @@
 # r6 4c704e12: shaped corner chrome, live light/dark palette and independent icon families.
 
 # Six independently selectable complete icon families, QindaThemes e530b032.
-=x11-themes/qinda-icons-1.0.0_p20260928-r2
+=x11-themes/qinda-icons-1.0.0_p20260928-r3
 
 # r7 6a9ca787: Settings previews share the live corner silhouette and shadow.
 # 2026-09-27: the QindaQt boot menu (themed rEFInd in EFI/qinda, systemd-boot
@@ -241,7 +249,7 @@
 
 # 2026-09-30: reviewed graphical removable-media handler; compatibility login
 # autostart for the installed desktop, with per-media mount/read-only choices.
-=gui-apps/qindaqt-removable-media-0.1.0_p20261115-r1
+=gui-apps/qindaqt-removable-media-0.1.0_p20261115-r2
 
 # October 4: Office f1f3492b, native imported Password compatibility and owning-window
 # sign-in/error handling. Integrated 12/12 CTests (246 Qt checks), full signed
