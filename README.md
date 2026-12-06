@@ -11,7 +11,7 @@ emerge --ask app-eselect/eselect-repository dev-vcs/git
 eselect repository add qindaqt git https://github.com/Es00bac/QindaGentoo.git
 emaint sync -r qindaqt
 eselect profile set qindaqt:qindaqt/systemd
-# grant the three non-free licenses and break the QindaTK cycle as INSTALL.md describes, then:
+# grant the two non-free licenses and break the QindaTK cycle as INSTALL.md describes, then:
 emerge --ask --verbose @profile
 systemctl enable sddm.service    # choose "QindaQt (Wayland)" at the login screen
 ```

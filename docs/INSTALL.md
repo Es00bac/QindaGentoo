@@ -40,18 +40,17 @@ applications and their services).
 ## 3. Accept the licenses
 
 Portage reads per-package license grants only from `/etc/portage`, never from a
-profile, so these three have to be granted by you. The rest of the desktop is free
+profile, so these two have to be granted by you. The rest of the desktop is free
 software and needs nothing beyond the default `ACCEPT_LICENSE`.
 
 ```sh
 # /etc/portage/package.license/qindaqt
 x11-themes/qinda-seven all-rights-reserved
-sys-boot/qinda-boot all-rights-reserved
 app-office/obsidian Obsidian-EULA
 ```
 
 `qinda-seven` is the appearance pack, whose artwork has no published license grant;
-`qinda-boot` carries reserved artwork; Obsidian is proprietary. The texts are in
+Obsidian is proprietary. The texts are in
 `/var/db/repos/gentoo/licenses/` (`all-rights-reserved`, `Obsidian-EULA`); read them
 and the packages' `LICENSE` lines before accepting. If you would rather not accept
 one of them, install the packages you do want by name instead of `@profile` in
@@ -109,6 +108,24 @@ a later `emerge --update` keeps them there.
 If Portage ever says a file "cannot be fetched" and prints a recipe for cutting an
 archive by hand, that package still expects a privately prepared source archive.
 That is an overlay bug; please report it.
+
+## Optional extras (not part of `@profile`)
+
+Two packages in this overlay are deliberately left out of the default set because
+they cannot be installed from public sources alone. Install them by name if you can
+supply what they need.
+
+- `sys-boot/qinda-boot` is the themed rEFInd boot menu and Plymouth splash. Its
+  artwork is reserved, so it needs the license grant
+  `sys-boot/qinda-boot all-rights-reserved` in `/etc/portage/package.license/qindaqt`
+  and its recipe is fetch-restricted. Portage prints the GitHub archive URL
+  (`https://github.com/Es00bac/QindaBoot/archive/<commit>.tar.gz`) and the file name
+  to save it under in `DISTDIR`; download it there, then re-run `emerge`. Afterwards
+  `emerge --config sys-boot/qinda-boot` deploys rEFInd and the generated boot entries
+  to `$ESP/EFI/qinda`, so read the package notes before running it.
+- `www-client/qindafox-bin` is the prebuilt QindaFox browser. Its archive is built from
+  `QindaQt_Apps` with `tools/package-gentoo-bin` and is not hosted publicly, so it is
+  installable only if you build that archive yourself and place it in `DISTDIR`.
 
 ## 6. Log in
 
