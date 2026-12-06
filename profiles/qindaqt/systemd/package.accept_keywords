@@ -233,3 +233,21 @@ media-video/qqmpv ~amd64
 # exact versions. ::gentoo no longer carries 6.6.6, so the overlay does.
 =kde-plasma/kwayland-6.6.6* ~amd64
 =kde-plasma/layer-shell-qt-6.6.6* ~amd64
+
+# Optional first-party packages an outsider can install from public sources. None is selected by
+# @profile; each only lacked the ~amd64 entry the rest of the overlay's packages have.
+# Archive manager.
+app-arch/qindaarchive ~amd64
+# Gaming mouse configuration.
+app-misc/qindamouse ~amd64
+# VR workspace for headsets (its wivrn and xwayland-satellite dependencies come from elsewhere).
+gui-apps/qindaxr ~amd64
+# Creative suite and the face-model data it requires exactly.
+media-gfx/qindastudio ~amd64
+sci-ml/opencv-face-liquify-models ~amd64
+# Icon families chosen in Settings.
+x11-themes/qinda-breeze-handdrawn ~amd64
+x11-themes/qinda-breeze-painted ~amd64
+# Sloom Studio's Plasma menu pieces (prebuilt GitHub release assets).
+kde-plasma/sloom-globalmenu ~amd64
+kde-plasma/sloom-panelmenu ~amd64
