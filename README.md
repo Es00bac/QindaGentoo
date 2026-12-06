@@ -1,5 +1,23 @@
 # QindaGentoo — the Sloom Studio / QindaQt Portage overlay
 
+## Install QindaQt on Gentoo
+
+On an amd64 **systemd** stage3 with stable keywords. The full guide (licenses, the
+optional Gentoo binary host, the one-time QindaTK bootstrap and logging in) is
+[docs/INSTALL.md](docs/INSTALL.md).
+
+```sh
+emerge --ask app-eselect/eselect-repository dev-vcs/git
+eselect repository add qindaqt git https://github.com/Es00bac/QindaGentoo.git
+emaint sync -r qindaqt
+eselect profile set qindaqt:qindaqt/systemd
+# grant the three non-free licenses and break the QindaTK cycle as INSTALL.md describes, then:
+emerge --ask --verbose @profile
+systemctl enable sddm.service    # choose "QindaQt (Wayland)" at the login screen
+```
+
+## Packages
+
 Repository name: `qindaqt`. One overlay for everything developed here:
 
 | Package | Source project |
