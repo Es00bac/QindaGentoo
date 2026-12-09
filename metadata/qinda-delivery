@@ -321,3 +321,7 @@
 =dev-python/jupyter-mimetypes-0.2.0
 =dev-python/jupyter-kernel-client-0.9.0
 =dev-python/google-colab-cli-0.8.0
+# 2026-12-09: Sloom Studio build of sloom-studio-gpl main c92f027 (Nano Banana 3
+# in Flow and Image, Google AI Ultra credits). Fetch-restricted archive cut on
+# qinda; installed on both hosts.
+=media-gfx/sloom-studio-bin-0.9.16_p20261209
