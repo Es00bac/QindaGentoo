@@ -321,9 +321,10 @@
 =dev-python/jupyter-mimetypes-0.2.0
 =dev-python/jupyter-kernel-client-0.9.0
 =dev-python/google-colab-cli-0.8.0
-# 2026-12-09: Sloom Studio build of sloom-studio-gpl main 2e26de1 (easier
-# Settings navigation, Google OAuth2 + PKCE sign-in without gcloud, external
-# browser links in Electron, and verified provider account cards; includes Nano
-# Banana 3 and Google AI Ultra credits). Fetch-restricted archive cut on qinda;
+# 2026-12-09: Sloom Studio build of sloom-studio-gpl main b44e3a4 (multi-column
+# Flow cards 1-4 columns, Dec 2026 model catalog across Google/Vertex Gemini 4,
+# Nano Banana 2.1/3, Omni 1.2 Flash, Gemini 3.8 TTS, OpenAI GPT-6/Image 2.6,
+# FLUX 3.1, Seedream 5.5, ElevenLabs v4, live Atlas schemas, plus easier
+# Settings & Google OAuth sign-in). Fetch-restricted archive cut on qinda;
 # installed on both hosts.
-=media-gfx/sloom-studio-bin-0.9.16_p20261209-r1
+=media-gfx/sloom-studio-bin-0.9.16_p20261209-r2
